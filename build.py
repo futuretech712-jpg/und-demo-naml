@@ -103,6 +103,7 @@ WP_FIX = """body:has(.naml-page){overflow-x:clip;margin:0}
 .wp-block-post-content:has(.naml-page) > *{margin-block-start:0!important;margin-block-end:0!important}
 body:has(.naml-page) .wp-site-blocks > header,body:has(.naml-page) .wp-site-blocks > footer,body:has(.naml-page) header.wp-block-template-part,body:has(.naml-page) footer.wp-block-template-part,body:has(.naml-page) .wp-block-post-title{display:none!important}
 body:has(.naml-page) .wp-site-blocks{padding-top:0!important;padding-bottom:0!important}
+body:has(.naml-page) .sharedaddy,body:has(.naml-page) .sd-sharing-enabled,body:has(.naml-page) .jetpack-likes-widget-wrapper,body:has(.naml-page) #jp-post-flair{display:none!important}
 body.admin-bar .naml-page .top{top:32px}
 @media (max-width:782px){body.admin-bar .naml-page .top{top:46px}}"""
 
