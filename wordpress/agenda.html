@@ -502,6 +502,16 @@ body.admin-bar .naml-page .top{top:32px}
 @media (max-width:640px){.naml .timeline.two{grid-template-columns:minmax(0,1fr)}}
 .naml a.person{text-decoration:none;color:inherit}
 .naml a.person:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.naml .go.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.naml .go.contact .gl p{margin:10px 0 0;font-size:18px;font-weight:500;color:var(--deep)}
+.naml .go.contact .clist{list-style:none;margin:0;padding:0;border-bottom:2px solid rgba(1,58,64,.28)}
+.naml .go.contact .clist li{border-top:2px solid rgba(1,58,64,.28)}
+.naml .go.contact .clist a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 8px;text-decoration:none;color:var(--deep);transition:background .2s,padding .2s}
+.naml .go.contact .clist a:hover{background:rgba(255,255,255,.4);padding-left:16px;padding-right:16px}
+.naml .go.contact .clist span{font:600 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.naml .go.contact .clist b{font:700 22px/1.2 "Barlow",sans-serif;color:var(--deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-align:right}
+@media (max-width:900px){.naml .go.contact .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:520px){.naml .go.contact .clist a{flex-direction:column;align-items:flex-start;gap:6px}.naml .go.contact .clist b{text-align:left;font-size:20px}}
 
 </style>
 <div class="naml naml-page">
