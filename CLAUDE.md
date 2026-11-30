@@ -6,7 +6,7 @@ Korisnik (Rafael, Underline Science) piše na hrvatskom i šalje izmjene koje tr
 Višestranični demo web za NAML 2027 (Naval Applications of Machine Learning, 11th Annual Workshop, April 12–15, 2027, San Diego). Kasnije se svaka stranica prebacuje u WordPress/Elementor (naml2027.org) kao jedan HTML widget. Stari web: naml2026.org.
 
 ## Konačni rezultat: Elementor HTML za svaku stranicu
-Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda, venues, organizers, sponsors, previous-workshops). Svaka je samostalna: fontovi, cijeli CSS, sadržaj i JS, bez headera i footera, jer njih daje WordPress tema. Kad korisnik traži "Elementor verziju" neke stranice, pošalji mu tu datoteku. Prije objave slike trebaju doći iz WordPress Media Libraryja (`SITE_URL` u `build.py` i URL-ovi s naml2026.org).
+Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda, venues, attendance-info, organizers, sponsors, previous-workshops). Svaka je samostalna: fontovi, cijeli CSS, sadržaj i JS, bez headera i footera, jer njih daje WordPress tema. Kad korisnik traži "Elementor verziju" neke stranice, pošalji mu tu datoteku. Prije objave slike trebaju doći iz WordPress Media Libraryja (`SITE_URL` u `build.py` i URL-ovi s naml2026.org).
 
 ## WordPress
 - Upute za postavljanje su u `WORDPRESS-SETUP.md`: nova stranica, prijenos domene, slugovi, header i footer, site icon.
@@ -47,7 +47,7 @@ Placeholderi u stranicama: `{{base}}` (putanja do assets), `{{link:stranica}}` (
 - CSS i JS imaju `?v=hash` u linkovima (cache-busting) koji dodaje build.
 
 ## Stranice
-Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt RaChelle Curato + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops (2021–2026 linkovi na Underline, bez embeda programa).
+Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Attendance Info (Know before you go + hotel; link u `HOTEL_URL` u build.py, dok je prazan piše "coming soon"), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt RaChelle Curato + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops (2021–2026 linkovi na Underline, bez embeda programa).
 
 ## Kontakti na stranici (footer: bez linka na službeni site)
 - Organizatori: naml@us.navy.mil

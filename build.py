@@ -17,6 +17,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 # Registration form. Fill ONE of these when Paperform is ready, then run build.py:
 PAPERFORM_ID = ""   # e.g. "naml2027" (from paperform.co/... embed code)
 MAILING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform"
+HOTEL_URL = ""  # discounted room reservation link; empty shows "coming soon"
 PAPERFORM_URL = ""  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
 
 def register_embed():
@@ -36,6 +37,7 @@ MENU = [  # (page, label)
     ("registration", "Registration"),
     ("agenda", "Agenda"),
     ("venues", "Venue"),
+    ("attendance-info", "Attendance Info"),
     ("organizers", "Organizers"),
     ("sponsors", "Sponsors"),
     ("previous-workshops", "Previous Workshops"),
@@ -50,6 +52,10 @@ def render(body, link, base):
     body = re.sub(r"\{\{part:([\w-]+)\}\}", lambda m: (ROOT / "src/parts" / f"{m[1]}.html").read_text().strip(), body)
     body = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: (ROOT / "src/svg" / f"{m[1]}.svg").read_text().strip(), body)
     body = re.sub(r"\{\{link:([\w-]+)\}\}", lambda m: link(m[1]), body)
+    if HOTEL_URL:
+        body = body.replace("{{hotel_text}}", "Book your room at the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Reserve your room</a>')
+    else:
+        body = body.replace("{{hotel_text}}", "The group rate booking link will be posted here as soon as the hotel confirms it.").replace("{{hotel_btn}}", '<span class="btn dis" aria-disabled="true">Discounted room link coming soon</span>')
     return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)
 
 def header(active, link=None, base=""):

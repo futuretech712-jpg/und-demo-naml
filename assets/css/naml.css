@@ -562,3 +562,8 @@
 @media (max-width:640px){.naml .foot .wrap.fjoin{padding:22px 20px}.naml .foot .fjoin .btn{width:100%}}
 .naml .top .menu{margin-left:auto}
 @media (max-width:1240px){.naml .mnav{margin-left:auto}}
+
+.naml .next strong{display:block;font-family:'Barlow',sans-serif;font-weight:700;font-size:19px;color:var(--dteal)}
+.naml .next span a{font-size:inherit;font-weight:600}
+.naml .btn.dis{background:transparent;color:var(--dteal);border:2px dashed var(--dteal);box-shadow:none;cursor:default;pointer-events:none}
+.naml .phero .lead a{color:#fff;text-decoration:underline;text-underline-offset:3px}

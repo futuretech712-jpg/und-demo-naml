@@ -27,6 +27,7 @@ Svaka datoteka u `wordpress/` sadrži cijelu stranicu: naš header s izbornikom,
 | Venues | `venues` | `wordpress/venues.html` |
 | Organizers | `organizers` | `wordpress/organizers.html` |
 | Sponsors | `sponsors` | `wordpress/sponsors.html` |
+| Attendance Info | `attendance-info` | `wordpress/attendance-info.html` |
 | Previous Workshops | `previous-workshops` | `wordpress/previous-workshops.html` |
 
 Za svaku stranicu:
