@@ -24,7 +24,7 @@ Svaka datoteka u `wordpress/` sadrži cijelu stranicu: naš header s izbornikom,
 | Home | (naslovna) | `wordpress/index.html` |
 | Registration | `registration` | `wordpress/registration.html` |
 | Agenda | `agenda` | `wordpress/agenda.html` |
-| Venues | `venues` | `wordpress/venues.html` |
+| Venue | `venue` | `wordpress/venues.html` |
 | Organizers | `organizers` | `wordpress/organizers.html` |
 | Sponsors | `sponsors` | `wordpress/sponsors.html` |
 | Attendance Info | `attendance-info` | `wordpress/attendance-info.html` |

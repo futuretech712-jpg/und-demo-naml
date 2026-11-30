@@ -44,7 +44,8 @@ MENU = [  # (page, label)
 ]
 
 def site_link(p): return "index.html" if p == "index" else f"{p}.html"
-def wp_link(p): return "/" if p == "index" else f"/{p}/"
+WP_SLUG = {"venues": "venue"}  # WordPress slug differs from page file name
+def wp_link(p): return "/" if p == "index" else f"/{WP_SLUG.get(p, p)}/"
 
 def render(body, link, base):
     body = body.replace("{{part:register}}", (ROOT / "src/parts/register.html").read_text().strip())
