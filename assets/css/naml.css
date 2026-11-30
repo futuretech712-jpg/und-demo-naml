@@ -567,3 +567,8 @@
 .naml .next span a{font-size:inherit;font-weight:600}
 .naml .btn.dis{background:transparent;color:var(--dteal);border:2px dashed var(--dteal);box-shadow:none;cursor:default;pointer-events:none}
 .naml .phero .lead a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+.naml .phero{min-height:300px;display:flex;align-items:center}
+.naml .phero .wrap{width:100%}
+.naml .phero .lead{min-height:0}
+.naml .band .head+.next,.naml .band .head+.panel{margin-top:8px}
