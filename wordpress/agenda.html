@@ -643,6 +643,6 @@ body.admin-bar .naml-page .top{top:32px}
     tick();
   }
 }
-(function(){var b=document.querySelector('.naml .boot');if(b){setTimeout(function(){b.style.display='none'},1900)}})();
+(function(){var b=document.querySelector('.naml .boot');if(!b)return;var seen=false;try{seen=sessionStorage.getItem('namlboot')==='1';sessionStorage.setItem('namlboot','1')}catch(e){}if(seen){b.style.display='none';return}setTimeout(function(){b.style.display='none'},1900)})();
 
 </script>
