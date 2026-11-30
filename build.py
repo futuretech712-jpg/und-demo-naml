@@ -34,7 +34,7 @@ MENU = [  # (page, label)
     ("index", "Home"),
     ("registration", "Registration"),
     ("agenda", "Agenda"),
-    ("venues", "Venues"),
+    ("venues", "Venue"),
     ("organizers", "Organizers"),
     ("sponsors", "Sponsors"),
     ("previous-workshops", "Previous Workshops"),
