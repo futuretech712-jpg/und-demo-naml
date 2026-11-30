@@ -28,3 +28,4 @@
     tick();
   }
 }
+(function(){var b=document.querySelector('.naml .boot');if(b){setTimeout(function(){b.style.display='none'},1900)}})();
