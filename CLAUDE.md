@@ -59,5 +59,5 @@ Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.
 - Vidi i `AUDIT.md` (zona roka, NIWC zgrada i pristup, potvrda tablice pristupa, .ics i slike u WP Media Library).
 - Fotografije organizatora i logotipi sponzora učitavaju se s naml2026.org. Za WordPress ih treba prebaciti u Media Library.
 - Odbor za 2027 još nije potvrđen (CfP potpisuju Erin Hausmann i Pedro Forero). Website chair je Rafael-Leopold Grabovica (bez linka, samo slika).
-- Link NAML 2026 na Underlineu (events/508/reception) nije provjeren.
+- Previous Workshops linkovi (2021-2026) vode na Underline library stranice, korisnik ih je dao.
 - Agenda 2027: kad event postoji na Underlineu, upiši EVENT_ID u `src/pages/agenda.html`.
