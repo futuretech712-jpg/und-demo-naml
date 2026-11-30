@@ -552,3 +552,5 @@
 .naml .silver .spon,.naml .lanyard .spon{border:3px solid var(--c);box-shadow:6px 6px 0 var(--c)}
 .naml .foot li small{display:block;font-size:13px;line-height:1.3;letter-spacing:.04em;color:#8FC4C9;margin-bottom:1px}
 .naml .foot ul li:has(small){margin-bottom:12px}
+.naml .go .btn.line{background:#fff;color:var(--dteal);border:2px solid var(--dteal);box-shadow:4px 4px 0 var(--dteal)}
+.naml .go .btn.line:hover{background:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--dteal)}
