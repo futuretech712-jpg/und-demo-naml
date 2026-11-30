@@ -162,7 +162,6 @@ def main():
         (ROOT / f"{page}.html").write_text(html)
 
         wp = f'''{FONTS}
-{FONTS}
 <style>
 {WP_FIX}
 {css_wp}
