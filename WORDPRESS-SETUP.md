@@ -53,3 +53,6 @@ Fotografije organizatora i logotipi sponzora još se učitavaju s naml2026.org. 
 
 ## 7. Provjera
 Otvori svaku stranicu na računalu i mobitelu. Na naslovnici kratko treba bljesnuti loading ekran (radar s logom), a izbornik na mobitelu se treba otvarati i zatvarati.
+
+## Bez treptaja WordPress teme pri učitavanju
+Blok se učitava nakon theme headera, pa se tema kratko vidi. Rješenje je CSS u headu: Appearance, Editor, Styles, tri točkice, Additional CSS, zalijepi sadržaj `wordpress/theme-additional.css`, Save. Skriva header, footer i naslov na svim stranicama (`body.page`).
