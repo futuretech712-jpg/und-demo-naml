@@ -529,6 +529,33 @@
 .naml .phero .lead{min-height:0}
 .naml .band .head+.next,.naml .band .head+.panel{margin-top:8px}
 
+.naml table.access.dates,.naml table.access.links,.naml table.access.info{max-width:none;margin:0 0 26px}
+.naml .access.dates td:last-child{white-space:nowrap;font-weight:700;color:var(--deep)}
+.naml .access.dates tr.due td:last-child{color:var(--coral-ink)}
+.naml .access.links td:first-child a,.naml .access.info td a{color:var(--dteal);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.naml .access.links td:first-child a:hover,.naml .access.info td a:hover{color:var(--coral-ink)}
+.naml .access.info td:first-child,.naml .access.links td:first-child{width:30%}
+.naml .access td{color:var(--deep)}
+.naml .access td:first-child{color:var(--dteal)}
+
+.naml table.access.dates th,.naml table.access.dates td{padding:14px 16px;border-bottom:1px solid var(--line)}
+.naml table.access.dates tbody tr:last-child td{border-bottom:0}
+.naml table.access.dates thead th{border-bottom:0}
+@media (max-width:600px){
+.naml .access.dates thead{display:table-header-group}
+.naml .access.dates tr{display:table-row;padding:0;border:0}
+.naml .access.dates td{display:table-cell;padding:14px 16px;border-bottom:1px solid var(--line)}
+.naml .access.dates tbody tr:last-child td{border-bottom:0}
+.naml .access.dates td::before{display:none}
+.naml .access.dates td{padding:12px;font-size:15px}.naml .access.dates thead th{padding:14px 12px}
+}
+@media (max-width:600px){
+.naml table.access.dates{table-layout:fixed}
+.naml .access.dates td:first-child,.naml .access.dates th:first-child{width:52%}
+.naml .access.dates td:last-child{white-space:normal;overflow-wrap:normal}
+}
+.naml .access.dates td:first-child{white-space:normal}
+
 </style>
 <div class="naml">
   <header class="top">
