@@ -16,6 +16,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 
 # Registration form. Fill ONE of these when Paperform is ready, then run build.py:
 PAPERFORM_ID = ""   # e.g. "naml2027" (from paperform.co/... embed code)
+MAILING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform"
 PAPERFORM_URL = ""  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
 
 def register_embed():
@@ -49,7 +50,7 @@ def render(body, link, base):
     body = re.sub(r"\{\{part:([\w-]+)\}\}", lambda m: (ROOT / "src/parts" / f"{m[1]}.html").read_text().strip(), body)
     body = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: (ROOT / "src/svg" / f"{m[1]}.svg").read_text().strip(), body)
     body = re.sub(r"\{\{link:([\w-]+)\}\}", lambda m: link(m[1]), body)
-    return body.replace("{{base}}", base)
+    return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)
 
 def header(active, link=None, base=""):
     """Site header. Desktop nav + a JS-free mobile menu (<details>), so it also works on WordPress plans that strip scripts."""
@@ -82,7 +83,7 @@ FOOTER = '''<footer class="band foot" id="contact">
       </div>
       <div>
         <h3>Workshop</h3>
-        <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li></ul>
+        <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li><li><a href="''' + MAILING_URL + '''" target="_blank" rel="noopener">Mailing list</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
