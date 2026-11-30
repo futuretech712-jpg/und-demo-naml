@@ -47,12 +47,12 @@ Placeholderi u stranicama: `{{base}}` (putanja do assets), `{{link:stranica}}` (
 - CSS i JS imaju `?v=hash` u linkovima (cache-busting) koji dodaje build.
 
 ## Stranice
-Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Attendance Info (Know before you go + hotel; link u `HOTEL_URL` u build.py, dok je prazan piše "coming soon"), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt RaChelle Curato + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops (2021–2026 linkovi na Underline, bez embeda programa).
+Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Attendance Info (Know before you go + hotel; link u `HOTEL_URL` u build.py, dok je prazan piše "coming soon"), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt Michael Lindsey + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops (2021–2026 linkovi na Underline, bez embeda programa).
 
 ## Kontakti na stranici (footer: bez linka na službeni site)
 - Organizatori: naml@us.navy.mil
 - Registration support: naml2027@underline.io
-- Sponzorstvo: RaChelle Curato, racurato@deloitte.com
+- Sponzorstvo: Michael Lindsey (AFCEA Sponsorship), michael.lindsey@hpe.com
 - Info: https://sites.google.com/go.spawar.navy.mil/naml/naml-2027 (umjesto go.mil/naml). Faza predaje sažetaka je gotova: na stranici nema sadržaja o abstractima ni Call for Participation.
 
 ## Otvoreno
