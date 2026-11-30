@@ -76,6 +76,10 @@ def header(active, link=None, base=""):
   </header>'''
 
 FOOTER = '''<footer class="band foot" id="contact">
+    <div class="wrap fjoin">
+      <div><h3>Stay in the loop</h3><p>Updates on registration, the program and deadlines.</p></div>
+      <a class="btn pri" href="''' + MAILING_URL + '''" target="_blank" rel="noopener">Join our mailing list</a>
+    </div>
     <div class="wrap">
       <div>
         <img src="assets/img/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
@@ -83,7 +87,7 @@ FOOTER = '''<footer class="band foot" id="contact">
       </div>
       <div>
         <h3>Workshop</h3>
-        <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li><li><a href="''' + MAILING_URL + '''" target="_blank" rel="noopener">Mailing list</a></li></ul>
+        <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>

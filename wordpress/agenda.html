@@ -517,6 +517,12 @@ body.admin-bar .naml-page .top{top:32px}
 .naml .foot ul li:has(small){margin-bottom:12px}
 .naml .go .btn.line{background:#fff;color:var(--dteal);border:2px solid var(--dteal);box-shadow:4px 4px 0 var(--dteal)}
 .naml .go .btn.line:hover{background:#fff;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--dteal)}
+.naml .foot .wrap.fjoin{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 32px;margin-bottom:44px;padding:26px 32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;grid-template-columns:none}
+.naml .foot .fjoin h3{margin:0 0 4px;font-size:32px;color:var(--yellow)}
+.naml .foot .fjoin p{margin:0;font-size:17px;color:#fff}
+.naml .foot .fjoin .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--deep)}
+.naml .foot .fjoin .btn:hover{color:var(--deep)}
+@media (max-width:640px){.naml .foot .wrap.fjoin{padding:22px 20px}.naml .foot .fjoin .btn{width:100%}}
 
 </style>
 <div class="naml naml-page">
@@ -641,6 +647,10 @@ body.admin-bar .naml-page .top{top:32px}
 
   </main>
   <footer class="band foot" id="contact">
+    <div class="wrap fjoin">
+      <div><h3>Stay in the loop</h3><p>Updates on registration, the program and deadlines.</p></div>
+      <a class="btn pri" href="https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform" target="_blank" rel="noopener">Join our mailing list</a>
+    </div>
     <div class="wrap">
       <div>
         <img src="https://futuretech712-jpg.github.io/und-demo-naml/assets/img/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
@@ -648,7 +658,7 @@ body.admin-bar .naml-page .top{top:32px}
       </div>
       <div>
         <h3>Workshop</h3>
-        <ul><li><a href="/registration/">Registration</a></li><li><a href="/agenda/">Agenda</a></li><li><a href="/venues/">Venue</a></li><li><a href="/organizers/">Organizers</a></li><li><a href="/sponsors/">Sponsors</a></li><li><a href="/previous-workshops/">Previous Workshops</a></li><li><a href="/#faq">FAQ</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform" target="_blank" rel="noopener">Mailing list</a></li></ul>
+        <ul><li><a href="/registration/">Registration</a></li><li><a href="/agenda/">Agenda</a></li><li><a href="/venues/">Venue</a></li><li><a href="/organizers/">Organizers</a></li><li><a href="/sponsors/">Sponsors</a></li><li><a href="/previous-workshops/">Previous Workshops</a></li><li><a href="/#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
