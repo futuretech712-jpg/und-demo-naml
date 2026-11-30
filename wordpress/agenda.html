@@ -491,11 +491,15 @@ body.admin-bar .naml-page .top{top:32px}
 .naml .diamond .spon{height:300px;padding:26px 34px}
 @media (max-width:900px){.naml .spon{height:170px;padding:14px 18px}}
 @media (max-width:520px){.naml .spon{height:160px}.naml .diamond .spon{height:230px;padding:20px}}
-.naml .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+.naml .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.naml .timeline.two li{border:1px solid var(--line);border-top-width:6px;border-radius:12px;padding:24px 28px;box-shadow:none;background:#fff}
+.naml .timeline.two li.open{border-top-color:var(--teal)}
+.naml .timeline.two li.res{border-top-color:var(--coral)}
+.naml .timeline.two li b{display:block;margin:0 0 10px;white-space:normal}
+.naml .timeline.two li span{display:block;font-size:16px;line-height:1.55}
+.naml .timeline.two li.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.naml .timeline.two li.wide span{max-width:640px}
 @media (max-width:640px){.naml .timeline.two{grid-template-columns:minmax(0,1fr)}}
-.naml .timeline.two li.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top-color:var(--coral);background:#fff;box-shadow:6px 6px 0 var(--coral)}
-.naml .timeline.two li.wide b{display:block}
-.naml .timeline.two li.wide span{display:block;max-width:640px}
 
 </style>
 <div class="naml naml-page">
@@ -588,7 +592,7 @@ body.admin-bar .naml-page .top{top:32px}
       <li class="open"><b>Day 2, Apr 13</b><span>Hyatt Regency La Jolla, open to all participants</span></li>
       <li class="res wide"><div><b>Days 3-4, Apr 14-15</b><span>NIWC Pacific. The schedule for these days is not publicly available. If you are interested, contact the organizers.</span></div><a class="btn dark" href="mailto:naml@us.navy.mil?subject=NAML%202027%20days%203-4">naml@us.navy.mil</a></li>
     </ol>
-    <p class="note" style="margin:0 0 32px">Who can attend which days, and how to get there: <a href="/venues/">Venues and access</a>.</p>
+    <p class="note" style="margin:0 0 28px">Who can attend which days, and how to get there: <a href="/venues/">Venues and access</a>.</p>
     <div class="calbar" role="group" aria-label="Add NAML 2027 to your calendar">
       <span class="calbar-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
       <p class="calbar-what"><b>Save the dates</b>NAML 2027, April 12-15, 2027, San Diego</p>

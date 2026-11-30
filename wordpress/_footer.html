@@ -483,11 +483,15 @@
 .naml .diamond .spon{height:300px;padding:26px 34px}
 @media (max-width:900px){.naml .spon{height:170px;padding:14px 18px}}
 @media (max-width:520px){.naml .spon{height:160px}.naml .diamond .spon{height:230px;padding:20px}}
-.naml .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+.naml .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.naml .timeline.two li{border:1px solid var(--line);border-top-width:6px;border-radius:12px;padding:24px 28px;box-shadow:none;background:#fff}
+.naml .timeline.two li.open{border-top-color:var(--teal)}
+.naml .timeline.two li.res{border-top-color:var(--coral)}
+.naml .timeline.two li b{display:block;margin:0 0 10px;white-space:normal}
+.naml .timeline.two li span{display:block;font-size:16px;line-height:1.55}
+.naml .timeline.two li.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.naml .timeline.two li.wide span{max-width:640px}
 @media (max-width:640px){.naml .timeline.two{grid-template-columns:minmax(0,1fr)}}
-.naml .timeline.two li.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top-color:var(--coral);background:#fff;box-shadow:6px 6px 0 var(--coral)}
-.naml .timeline.two li.wide b{display:block}
-.naml .timeline.two li.wide span{display:block;max-width:640px}
 
 </style>
 <div class="naml">
