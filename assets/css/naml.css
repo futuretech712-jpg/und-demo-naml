@@ -599,3 +599,6 @@
 .naml .access.dates td:last-child{white-space:normal;overflow-wrap:normal}
 }
 .naml .access.dates td:first-child{white-space:normal}
+
+.naml .regform:not(.soon){padding:0;background:transparent;border:0;min-height:0;border-radius:10px;overflow:hidden}
+.naml .regform:not(.soon)+.note{margin:14px 0 0}

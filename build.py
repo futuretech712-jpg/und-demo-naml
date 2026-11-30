@@ -15,10 +15,10 @@ SITE_URL = "https://futuretech712-jpg.github.io/und-demo-naml/"  # used for imag
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">'
 
 # Registration form. Fill ONE of these when Paperform is ready, then run build.py:
-PAPERFORM_ID = ""   # e.g. "naml2027" (from paperform.co/... embed code)
+PAPERFORM_ID = "bh3vtglh"   # e.g. "naml2027" (from paperform.co/... embed code)
 MAILING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform"
 HOTEL_URL = ""  # discounted room reservation link; empty shows "coming soon"
-PAPERFORM_URL = ""  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
+PAPERFORM_URL = "https://naml2027registration.paperform.co/"  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
 
 def register_embed():
     if PAPERFORM_ID:
