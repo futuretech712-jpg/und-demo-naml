@@ -550,3 +550,5 @@
 @media (max-width:900px){.naml .go.contact .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (max-width:520px){.naml .go.contact .clist a{flex-direction:column;align-items:flex-start;gap:6px}.naml .go.contact .clist b{text-align:left;font-size:20px}}
 .naml .silver .spon,.naml .lanyard .spon{border:3px solid var(--c);box-shadow:6px 6px 0 var(--c)}
+.naml .foot li small{display:block;font-size:13px;line-height:1.3;letter-spacing:.04em;color:#8FC4C9;margin-bottom:1px}
+.naml .foot ul li:has(small){margin-bottom:12px}
