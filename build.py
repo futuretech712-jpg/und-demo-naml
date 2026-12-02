@@ -77,7 +77,7 @@ def header(active, link=None, base=""):
             if p == "registration":
                 continue
             out.append(f'          <a href="{link(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>')
-            if p == "organizers":
+            if p == "sponsors":
                 if cls == "d":
                     out.append('          <div class="dd"><span class="ddt" tabindex="0" role="button" aria-haspopup="true">Previous Workshops</span><div class="ddl">'
                                + "".join(f'<a href="{u}" target="_blank" rel="noopener">NAML {y}</a>' for y, u in PAST)
