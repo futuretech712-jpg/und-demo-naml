@@ -579,6 +579,12 @@
 .naml .foot .yrs{display:block}
 @media (max-width:900px){.naml .foot .wrap:not(.fjoin):not(.fine){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:600px){.naml .foot .wrap:not(.fjoin):not(.fine){grid-template-columns:minmax(0,1fr)}}
+.naml .top .mreg{display:none}
+@media (max-width:1240px){
+.naml .top .mreg{display:inline-flex;margin-left:auto;min-height:44px;padding:0 18px;color:var(--deep);white-space:nowrap}
+.naml .top .mreg+.mnav{margin-left:0}
+}
+@media (max-width:420px){.naml .top .mreg{padding:0 14px;font-size:15px}}
 
 </style>
 <div class="naml">

@@ -85,7 +85,8 @@ def header(active, link=None, base=""):
                 else:
                     out.append('          <span class="mgrp">Previous Workshops</span>')
                     out += [f'          <a class="msub" href="{u}" target="_blank" rel="noopener">NAML {y}</a>' for y, u in PAST]
-        out.append(f'          <a class="btn pri reg" href="{link("registration")}"{" aria-current=\"page\"" if active == "registration" else ""}>Register</a>')
+        if cls == "d":
+            out.append(f'          <a class="btn pri reg" href="{link("registration")}"{" aria-current=\"page\"" if active == "registration" else ""}>Register</a>')
         return "\n".join(out)
     return f'''<header class="top">
     <div class="wrap">
@@ -93,6 +94,7 @@ def header(active, link=None, base=""):
       <nav class="menu" aria-label="Main">
 {items("d")}
       </nav>
+      <a class="btn pri mreg" href="{link("registration")}">Register</a>
       <details class="mnav">
         <summary aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mlbl"></span></summary>
         <nav aria-label="Main (mobile)">
