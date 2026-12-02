@@ -32,15 +32,24 @@ def register_embed():
             '<p>The registration form will appear here. Check back soon, or email '
             '<a href="mailto:naml2027@underline.io?subject=NAML%202027%20registration">naml2027@underline.io</a> to be notified.</p></div>')
 
+PAST = [  # Previous workshops: straight to the Underline library (no page of their own)
+    ("2026", "https://underline.io/events/508/library/907"),
+    ("2025", "https://underline.io/events/477/library/863"),
+    ("2024", "https://underline.io/events/450/library/864"),
+    ("2023", "https://underline.io/events/402/library/895"),
+    ("2022", "https://underline.io/events/274/library/892"),
+    ("2021", "https://underline.io/events/81/library/887"),
+]
+PAST_ALL = "https://underline.io/publisher/afcea"
+
 MENU = [  # (page, label)
     ("index", "Home"),
-    ("registration", "Registration"),
+    ("registration", "Register"),
     ("agenda", "Agenda"),
     ("venues", "Venue"),
     ("attendance-info", "Attendance Info"),
     ("organizers", "Organizers"),
     ("sponsors", "Sponsors"),
-    ("previous-workshops", "Previous Workshops"),
 ]
 
 def site_link(p): return "index.html" if p == "index" else f"{p}.html"
@@ -63,8 +72,21 @@ def header(active, link=None, base=""):
     """Site header. Desktop nav + a JS-free mobile menu (<details>), so it also works on WordPress plans that strip scripts."""
     link = link or site_link
     def items(cls):
-        return "\n".join(
-            f'          <a href="{link(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>' for p, label in MENU)
+        out = []
+        for p, label in MENU:
+            if p == "registration":
+                continue
+            out.append(f'          <a href="{link(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>')
+            if p == "organizers":
+                if cls == "d":
+                    out.append('          <div class="dd"><span class="ddt" tabindex="0" role="button" aria-haspopup="true">Previous Workshops</span><div class="ddl">'
+                               + "".join(f'<a href="{u}" target="_blank" rel="noopener">NAML {y}</a>' for y, u in PAST)
+                               + f'<a href="{PAST_ALL}" target="_blank" rel="noopener">All AFCEA events</a></div></div>')
+                else:
+                    out.append('          <span class="mgrp">Previous Workshops</span>')
+                    out += [f'          <a class="msub" href="{u}" target="_blank" rel="noopener">NAML {y}</a>' for y, u in PAST]
+        out.append(f'          <a class="btn pri reg" href="{link("registration")}"{" aria-current=\"page\"" if active == "registration" else ""}>Register</a>')
+        return "\n".join(out)
     return f'''<header class="top">
     <div class="wrap">
       <a class="brand" href="{link("index")}" aria-label="NAML 2027 home"><img src="{base}assets/img/naml27-logo-color.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425"></a>
@@ -93,13 +115,14 @@ FOOTER = '''<footer class="band foot" id="contact">
       <div>
         <h3>Workshop</h3>
         <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li></ul>
+        <h3 style="margin-top:22px">Previous Workshops</h3>
+        <ul class="yrs">''' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">NAML {y}</a></li>' for y, u in PAST) + '''</ul>
       </div>
       <div>
         <h3>Contact</h3>
         <ul>
           <li><small>Registration support</small><a href="mailto:naml2027@underline.io?subject=NAML%202027%20registration">naml2027@underline.io</a></li>
-          <li><small>Other questions</small><a href="mailto:naml@us.navy.mil?subject=NAML%202027%20question">naml@us.navy.mil</a></li>
-          <li><small>Sponsorship</small><a href="mailto:michael.lindsey@hpe.com?subject=NAML%202027%20sponsorship">michael.lindsey@hpe.com</a></li>
+          <li><small>Other questions and sponsorship</small><a href="mailto:naml@us.navy.mil?subject=NAML%202027%20question">naml@us.navy.mil</a></li>
         </ul>
       </div>
     </div>

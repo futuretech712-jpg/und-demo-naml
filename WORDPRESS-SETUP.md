@@ -28,7 +28,6 @@ Svaka datoteka u `wordpress/` sadrži cijelu stranicu: naš header s izbornikom,
 | Organizers | `organizers` | `wordpress/organizers.html` |
 | Sponsors | `sponsors` | `wordpress/sponsors.html` |
 | Attendance Info | `attendance-info` | `wordpress/attendance-info.html` |
-| Previous Workshops | `previous-workshops` | `wordpress/previous-workshops.html` |
 
 Za svaku stranicu:
 1. Pages > Add New Page, upiši naslov i provjeri slug (desno, Page > URL).
