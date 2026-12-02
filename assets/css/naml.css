@@ -620,3 +620,7 @@
 .naml .mnav nav a.msub{padding:8px 0 8px 16px;min-height:40px;font-weight:500}
 .naml .mnav nav a.btn.reg{margin-top:16px;color:var(--deep)}
 .naml .foot .yrs{display:flex;flex-wrap:wrap;gap:6px 16px}
+.naml .foot .wrap:not(.fjoin):not(.fine){grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.1fr)}
+.naml .foot .yrs{display:block}
+@media (max-width:900px){.naml .foot .wrap:not(.fjoin):not(.fine){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.naml .foot .wrap:not(.fjoin):not(.fine){grid-template-columns:minmax(0,1fr)}}

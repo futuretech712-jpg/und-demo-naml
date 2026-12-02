@@ -115,8 +115,10 @@ FOOTER = '''<footer class="band foot" id="contact">
       <div>
         <h3>Workshop</h3>
         <ul>''' + "".join(f'<li><a href="{site_link(p)}">{l}</a></li>' for p, l in MENU[1:]) + '''<li><a href="index.html#faq">FAQ</a></li></ul>
-        <h3 style="margin-top:22px">Previous Workshops</h3>
-        <ul class="yrs">''' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">NAML {y}</a></li>' for y, u in PAST) + '''</ul>
+      </div>
+      <div>
+        <h3>Previous Workshops</h3>
+        <ul class="yrs">''' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">NAML {y}</a></li>' for y, u in PAST) + '''<li><a href="''' + PAST_ALL + '''" target="_blank" rel="noopener">All AFCEA events</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
