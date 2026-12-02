@@ -17,6 +17,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 # Registration form. Fill ONE of these when Paperform is ready, then run build.py:
 PAPERFORM_ID = "bh3vtglh"   # e.g. "naml2027" (from paperform.co/... embed code)
 MAILING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform"
+HOTEL_IMG = ""  # hotel photo URL (WordPress Media Library); empty shows the radar card
 HOTEL_URL = ""  # discounted room reservation link; empty shows "coming soon"
 PAPERFORM_URL = "https://naml2027registration.paperform.co/"  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
 
@@ -62,8 +63,11 @@ def render(body, link, base):
     body = re.sub(r"\{\{part:([\w-]+)\}\}", lambda m: (ROOT / "src/parts" / f"{m[1]}.html").read_text().strip(), body)
     body = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: (ROOT / "src/svg" / f"{m[1]}.svg").read_text().strip(), body)
     body = re.sub(r"\{\{link:([\w-]+)\}\}", lambda m: link(m[1]), body)
+    vis = (f'<div class="hvis photo"><img src="{HOTEL_IMG}" alt="Hyatt Regency La Jolla at Aventine" loading="lazy"></div>' if HOTEL_IMG else
+           '<div class="hvis gridbg" aria-hidden="true"><span class="htag">Sector 01 / Days 1-2</span><div class="hring"><i></i></div><p class="hmono">HYATT REGENCY<br>LA JOLLA AT AVENTINE<br>32.87 N / 117.23 W</p></div>')
+    body = body.replace("{{hotel_visual}}", vis)
     if HOTEL_URL:
-        body = body.replace("{{hotel_text}}", "Book your room at the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Reserve your room</a>')
+        body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Reserve your room at the group rate</a>')
     else:
         body = body.replace("{{hotel_text}}", "The group rate booking link will be posted here as soon as the hotel confirms it.").replace("{{hotel_btn}}", '<span class="btn dis" aria-disabled="true">Discounted room link coming soon</span>')
     return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)

@@ -594,6 +594,26 @@
 .naml .mnav summary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
 @media (max-width:1240px){.naml .top .mreg{height:44px;box-sizing:border-box;margin-right:4px}.naml .top .wrap{gap:14px}}
 
+.naml .hotel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:8px 8px 0 var(--yellow)}
+.naml .hvis{position:relative;min-height:380px;background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:28px;overflow:hidden}
+.naml .hvis.photo{padding:0}
+.naml .hvis.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.naml .hvis .htag{align-self:flex-start;font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;background:var(--yellow);color:var(--deep);position:relative;z-index:1}
+.naml .hvis .hring{position:absolute;right:-60px;top:50%;width:320px;height:320px;transform:translateY(-50%);border-radius:50%;border:1px solid rgba(95,224,234,.35);background:repeating-radial-gradient(circle,transparent 0 38px,rgba(95,224,234,.18) 38px 39px)}
+.naml .hvis .hring i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 6px rgba(255,197,75,.25)}
+.naml .hvis .hmono{position:relative;z-index:1;margin:0;font:500 14px/1.7 var(--mono);letter-spacing:.06em;color:#BFE3E6}
+.naml .hbody{padding:34px 36px}
+.naml .hbody .hkick{margin:0 0 6px;font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.naml .hbody h3{margin:0 0 6px;font-size:36px;color:var(--deep)}
+.naml .hbody .haddr{margin:0 0 18px;color:var(--ink,#3d5457)}
+.naml .hlist{margin:0 0 18px;padding:0;list-style:none}
+.naml .hlist li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);color:var(--deep)}
+.naml .hlist li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;background:var(--teal);border-radius:2px}
+.naml .hlist a{color:var(--dteal);font-weight:700}
+.naml .hbody .hnote{margin:0 0 16px;font-size:15px;color:#5b7275}
+.naml .hbody .actions{display:flex;flex-wrap:wrap;gap:14px}
+@media (max-width:900px){.naml .hotel{grid-template-columns:minmax(0,1fr)}.naml .hvis{min-height:220px}.naml .hbody{padding:26px 22px}.naml .hbody h3{font-size:30px}}
+
 </style>
 <div class="naml">
   <footer class="band foot" id="contact">
