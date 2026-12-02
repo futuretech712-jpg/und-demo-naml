@@ -630,3 +630,11 @@
 .naml .top .mreg+.mnav{margin-left:0}
 }
 @media (max-width:420px){.naml .top .mreg{padding:0 14px;font-size:15px}}
+
+.naml .btn.sec{box-shadow:4px 4px 0 var(--yellow)}
+.naml .btn.sec:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+.naml .btn.line{box-shadow:4px 4px 0 var(--yellow)}
+.naml .btn.line:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+.naml .mnav summary{min-height:44px;height:44px;box-sizing:border-box;background:#fff;box-shadow:4px 4px 0 var(--yellow);transition:transform .15s,box-shadow .15s}
+.naml .mnav summary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+@media (max-width:1240px){.naml .top .mreg{height:44px;box-sizing:border-box;margin-right:4px}.naml .top .wrap{gap:14px}}
