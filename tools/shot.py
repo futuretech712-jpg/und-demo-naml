@@ -3,7 +3,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.makedirs(os.path.join(ROOT,"shots"),exist_ok=True)
 import asyncio,sys
 from playwright.async_api import async_playwright
-F=os.path.join(ROOT,'node_modules','@fontsource')
+F=next((p for p in [os.path.join(ROOT,'node_modules','@fontsource'),'/home/claude/fonts/node_modules/@fontsource'] if os.path.isdir(p)),'')
 css="".join([f"@font-face{{font-family:'Bebas Neue';font-weight:400;src:url(file://{F}/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}}"]+
  [f"@font-face{{font-family:'Barlow';font-weight:{w};src:url(file://{F}/barlow/files/barlow-latin-{w}-normal.woff2)}}" for w in (400,500,600,700)]+
  [f"@font-face{{font-family:'IBM Plex Mono';font-weight:{w};src:url(file://{F}/ibm-plex-mono/files/ibm-plex-mono-latin-{w}-normal.woff2)}}" for w in (400,500,600)])
