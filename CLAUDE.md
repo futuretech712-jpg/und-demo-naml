@@ -22,6 +22,12 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
 
 Placeholderi u stranicama: `{{base}}` (putanja do assets), `{{link:stranica}}` (interni link), `{{svg:ime}}` (ilustracija iz `src/svg`).
 
+## Alati (tools/)
+- `python3 tools/qa.py`: provjera linkova, sidara, ID-ova, alt i balansa tagova. Mora završiti s "NO ISSUES".
+- `python3 tools/shot.py index venues ...`: screenshotovi desktop (1366) i mobitel (390) u `shots/` (treba `pip install playwright && playwright install chromium`).
+- `python3 tools/dd.py`: screenshot padajućeg izbornika i mobilnog menija.
+- Za WordPress korisnik lijepi `wordpress/<stranica>.html` u jedan Custom HTML blok. Kad se mijenja header, footer ili CSS, treba zalijepiti sve stranice; inače samo promijenjenu. Slug za Venue na WP-u je `venue` (WP_SLUG u build.py).
+
 ## Pravila dizajna
 - Sav CSS je pod `.naml` (da radi u Elementor HTML widgetu bez sukoba s temom).
 - Paleta NAML 2027: teal #16929E, tamni teal #02565E, koralj #FF544B, žuta #FFC54B, narančasta #FFA04B. Pozadine #013A40 (deep) i #E8F4F5 (mist).
