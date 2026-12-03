@@ -146,7 +146,8 @@ body:has(.naml-page) .wp-site-blocks > header,body:has(.naml-page) .wp-site-bloc
 body:has(.naml-page) .wp-site-blocks{padding-top:0!important;padding-bottom:0!important}
 body:has(.naml-page) .sharedaddy,body:has(.naml-page) .sd-sharing-enabled,body:has(.naml-page) .jetpack-likes-widget-wrapper,body:has(.naml-page) #jp-post-flair{display:none!important}
 body.admin-bar .naml-page .top{top:32px}
-@media (max-width:782px){body.admin-bar .naml-page .top{top:46px}}"""
+@media (max-width:782px){body.admin-bar .naml-page .top{top:46px}}
+@media (max-width:600px){body.admin-bar .naml-page .top{top:0}}"""
 
 def wp_footer():
     f = FOOTER.replace('href="index.html#faq"', 'href="/#faq"').replace('src="assets/', 'src="' + SITE_URL + 'assets/')
