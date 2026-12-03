@@ -47,12 +47,13 @@ Placeholderi u stranicama: `{{base}}` (putanja do assets), `{{link:stranica}}` (
 - CSS i JS imaju `?v=hash` u linkovima (cache-busting) koji dodaje build.
 
 ## Stranice
-Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Attendance Info (Know before you go + hotel; link u `HOTEL_URL` u build.py, dok je prazan piše "coming soon"), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt naml@us.navy.mil, "Sponsorship info" + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops nema svoju stranicu: padajući izbornik u headeru i popis godina u footeru (PAST u build.py, linkovi na Underline). U headeru je zadnji gumb "Register" (žuti) umjesto stavke Registration; svuda piše "Register".
+Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.py), Agenda (za NAML 2027; Underline embed je zakomentiran, čeka EVENT_ID), Venues (Hyatt Regency La Jolla dani 1–2, NIWC Pacific dani 3–4), Attendance Info (Know before you go + hotel; link u `HOTEL_URL` u build.py, dok je prazan piše "coming soon"), Organizers (General chairs: Erin Hausmann, Pedro Forero; AFCEA chair: RaChelle Curato; Registration chair; Website chair), Sponsors (kontakt michael.lindsey@hpe.com, "Sponsorship info" + popis NAML 2026 sponzora: Booz Allen Hamilton, Deloitte, Noblis, Ignite Digital, XSite, Cavu), Previous Workshops nema svoju stranicu: padajući izbornik u headeru i popis godina u footeru (PAST u build.py, linkovi na Underline). U headeru je zadnji gumb "Register" (žuti) umjesto stavke Registration; svuda piše "Register".
 
 ## Kontakti na stranici (footer: bez linka na službeni site)
 - Organizatori: naml@us.navy.mil
 - Registration support: naml2027@underline.io
-- Sponzorstvo i sve ostalo: naml@us.navy.mil (s ?subject=). Bez osobnih mailova na stranici.
+- Ostala pitanja: naml@us.navy.mil.
+- Sponzorstvo: AFCEA POC Michael Lindsey, michael.lindsey@hpe.com (klijent potvrdio 3. 12.), na Organizers, Sponsors, FAQ i u footeru.
 - Info: https://sites.google.com/go.spawar.navy.mil/naml/naml-2027 (umjesto go.mil/naml). Faza predaje sažetaka je gotova: na stranici nema sadržaja o abstractima ni Call for Participation.
 
 ## Otvoreno
