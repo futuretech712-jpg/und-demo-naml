@@ -697,3 +697,12 @@
 .naml .pkg thead th{width:auto;padding:12px 4px}
 .naml .pkg .tn{font-size:19px}.naml .pkg .tp{font-size:14px}
 }
+.naml .pkg{table-layout:fixed}
+.naml .pkg thead th.opp,.naml .pkg tbody th{width:40%}
+.naml .pkg thead th{vertical-align:middle;padding:18px 8px}
+.naml .pkg thead th.opp{padding:18px 20px}
+.naml .pkg .tl{min-height:11px}
+.naml .pkg tbody th{padding:14px 20px}
+.naml .pkg tbody td{padding:14px 8px;height:52px}
+.naml .pkg td.txt{font-size:11px;line-height:1.25}
+@media (max-width:700px){.naml .pkg thead th.opp,.naml .pkg tbody th{width:150px}.naml .pkg tbody th{padding:10px}}
