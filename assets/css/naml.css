@@ -724,3 +724,6 @@
 .naml #packages .head p a{color:var(--dteal);font-weight:700;text-decoration:none}
 .naml #packages .head p a:hover{color:var(--coral-ink)}
 .naml .access td a.plink{text-decoration:none}
+.naml .access td .tsub{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#5b7275;line-height:1.35}
+.naml .access ul.fees{list-style:none;margin:0;padding:0}
+.naml .access ul.fees li{margin:0;padding:2px 0;color:var(--deep)}
