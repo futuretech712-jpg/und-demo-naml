@@ -67,7 +67,7 @@ def render(body, link, base):
            '<div class="hvis gridbg" aria-hidden="true"><span class="htag">Sector 01 / Days 1-2</span><div class="hring"><i></i></div><p class="hmono">HYATT REGENCY<br>LA JOLLA AT AVENTINE<br>32.87 N / 117.23 W</p></div>')
     body = body.replace("{{hotel_visual}}", vis)
     if HOTEL_URL:
-        body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Reserve your room at the group rate</a>')
+        body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Book your room</a>')
     else:
         body = body.replace("{{hotel_text}}", "The group rate booking link will be posted here as soon as the hotel confirms it.").replace("{{hotel_btn}}", '<span class="btn dis" aria-disabled="true">Discounted room link coming soon</span>')
     body = body.replace("{{hotel_url}}", HOTEL_URL)
