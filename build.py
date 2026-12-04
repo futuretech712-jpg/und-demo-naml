@@ -70,6 +70,7 @@ def render(body, link, base):
         body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Reserve your room at the group rate</a>')
     else:
         body = body.replace("{{hotel_text}}", "The group rate booking link will be posted here as soon as the hotel confirms it.").replace("{{hotel_btn}}", '<span class="btn dis" aria-disabled="true">Discounted room link coming soon</span>')
+    body = body.replace("{{hotel_url}}", HOTEL_URL)
     return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)
 
 def header(active, link=None, base=""):
