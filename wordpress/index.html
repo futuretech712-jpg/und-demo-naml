@@ -719,6 +719,11 @@ body.admin-bar .naml-page .top{top:32px}
 .naml .top .notice .btn{min-height:34px;padding:0 14px;font-size:14px}
 }
 html:has(.naml .top .notice){scroll-padding-top:170px}
+.naml .top .notice{display:block}
+.naml .top .notice .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0}
+@media (max-width:700px){.naml .top .notice .wrap{gap:12px}}
+@media (max-width:700px){.naml .top .notice .wrap{flex-direction:row;align-items:center;justify-content:space-between;padding:0;text-align:left}.naml .top .notice p{flex:1;text-align:left}}
+@media (max-width:700px){.naml .top .notice{padding:8px max(5vw,16px)}}
 
 </style>
 <div class="naml naml-page">
@@ -755,10 +760,10 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
         </nav>
       </details>
     </div>
-    <div class="notice" role="region" aria-label="Announcement">
+    <div class="notice" role="region" aria-label="Announcement"><div class="wrap">
       <p><strong>Abstract deadline extended to December 13, 2026.</strong><span class="nlong"> Submission details are on the NAML 2027 site.</span></p>
       <a class="btn dark" href="https://sites.google.com/go.spawar.navy.mil/naml/naml-2027" target="_blank" rel="noopener"><span class="nlong">View Call for Participation</span><span class="nshort">Details</span></a>
-    </div>
+    </div></div>
   </header>
   <main id="main">
 <div class="boot" aria-hidden="true">

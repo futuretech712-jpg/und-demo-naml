@@ -711,6 +711,11 @@
 .naml .top .notice .btn{min-height:34px;padding:0 14px;font-size:14px}
 }
 html:has(.naml .top .notice){scroll-padding-top:170px}
+.naml .top .notice{display:block}
+.naml .top .notice .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0}
+@media (max-width:700px){.naml .top .notice .wrap{gap:12px}}
+@media (max-width:700px){.naml .top .notice .wrap{flex-direction:row;align-items:center;justify-content:space-between;padding:0;text-align:left}.naml .top .notice p{flex:1;text-align:left}}
+@media (max-width:700px){.naml .top .notice{padding:8px max(5vw,16px)}}
 
 </style>
 <div class="naml">
