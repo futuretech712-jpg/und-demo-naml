@@ -48,7 +48,7 @@ CFP_URL = "https://sites.google.com/go.spawar.navy.mil/naml/naml-2027"
 NOTICE = f'''
     <div class="notice" role="region" aria-label="Announcement">
       <p><strong>Abstract deadline extended to December 13, 2026.</strong><span class="nlong"> Submission details are on the NAML 2027 site.</span></p>
-      <a class="btn dark" href="{CFP_URL}" target="_blank" rel="noopener"><span class="nlong">View call for participation</span><span class="nshort">Details</span></a>
+      <a class="btn dark" href="{CFP_URL}" target="_blank" rel="noopener"><span class="nlong">View Call for Participation</span><span class="nshort">Details</span></a>
     </div>'''
 
 MENU = [  # (page, label)
