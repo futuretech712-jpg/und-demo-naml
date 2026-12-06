@@ -43,6 +43,14 @@ PAST = [  # Previous workshops: straight to the Underline library (no page of th
 ]
 PAST_ALL = "https://underline.io/publisher/afcea"
 
+CFP_URL = "https://sites.google.com/go.spawar.navy.mil/naml/naml-2027"
+# Announcement bar inside the sticky header, home page only. Set to "" to remove.
+NOTICE = f'''
+    <div class="notice" role="region" aria-label="Announcement">
+      <p><strong>Abstract deadline extended to December 13, 2026.</strong><span class="nlong"> Submission details are on the NAML 2027 site.</span></p>
+      <a class="btn dark" href="{CFP_URL}" target="_blank" rel="noopener"><span class="nlong">View call for participation</span><span class="nshort">Details</span></a>
+    </div>'''
+
 MENU = [  # (page, label)
     ("index", "Home"),
     ("registration", "Register"),
@@ -70,7 +78,7 @@ def render(body, link, base):
         body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Book your room at the group rate</a>')
     else:
         body = body.replace("{{hotel_text}}", "The group rate booking link will be posted here as soon as the hotel confirms it.").replace("{{hotel_btn}}", '<span class="btn dis" aria-disabled="true">Discounted room link coming soon</span>')
-    body = body.replace("{{hotel_url}}", HOTEL_URL)
+    body = body.replace("{{hotel_url}}", HOTEL_URL).replace("{{cfp}}", CFP_URL)
     return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)
 
 def header(active, link=None, base=""):
@@ -106,7 +114,7 @@ def header(active, link=None, base=""):
 {items("m")}
         </nav>
       </details>
-    </div>
+    </div>{NOTICE if active == "index" else ""}
   </header>'''
 
 FOOTER = '''<footer class="band foot" id="contact">

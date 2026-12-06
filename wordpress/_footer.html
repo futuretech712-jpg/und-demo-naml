@@ -698,6 +698,18 @@
 .naml .notice .btn:hover{box-shadow:6px 6px 0 var(--coral)}
 @media (max-width:700px){.naml .notice .wrap{flex-direction:column;align-items:flex-start;gap:12px}.naml .notice p{font-size:15px}}
 @media (max-width:700px){.naml .notice .wrap{padding-left:20px;padding-right:20px}}
+.naml .top .notice{margin:8px calc(-1 * max(5vw,16px)) -8px;padding:10px max(5vw,16px);border-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.naml .top .notice .btn{min-height:38px;padding:0 18px;font-size:15px}
+.naml .notice .nshort{display:none}
+.naml .access.dates td a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.naml .access.dates td a:hover{color:var(--deep)}
+@media (max-width:700px){
+.naml .top .notice{flex-direction:row;align-items:center;gap:12px;padding:8px 16px}
+.naml .top .notice p{font-size:14px;line-height:1.3}
+.naml .notice .nlong{display:none}.naml .notice .nshort{display:inline}
+.naml .top .notice .btn{min-height:34px;padding:0 14px;font-size:14px}
+}
+html:has(.naml .top .notice){scroll-padding-top:170px}
 
 </style>
 <div class="naml">
