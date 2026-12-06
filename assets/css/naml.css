@@ -734,3 +734,12 @@
 .naml .faq details p.fsub{padding-bottom:8px;font-size:15px;color:#5b7275}
 .naml .faq ul.fees{list-style:none;margin:0;padding:0 18px 18px}
 .naml .faq ul.fees li{margin:0;padding:2px 0;color:var(--ink)}
+
+.naml .notice{background:var(--yellow);border-bottom:4px solid var(--coral)}
+.naml .notice .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.naml .notice p{margin:0;color:var(--deep);font-size:17px;line-height:1.4}
+.naml .notice p strong{color:var(--deep);font-weight:700}
+.naml .notice .btn{flex:none;min-height:42px;padding:0 20px;box-shadow:4px 4px 0 var(--coral)}
+.naml .notice .btn:hover{box-shadow:6px 6px 0 var(--coral)}
+@media (max-width:700px){.naml .notice .wrap{flex-direction:column;align-items:flex-start;gap:12px}.naml .notice p{font-size:15px}}
+@media (max-width:700px){.naml .notice .wrap{padding-left:20px;padding-right:20px}}
