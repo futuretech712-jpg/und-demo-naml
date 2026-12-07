@@ -74,7 +74,7 @@ def render(body, link, base):
     body = re.sub(r"\{\{part:([\w-]+)\}\}", lambda m: (ROOT / "src/parts" / f"{m[1]}.html").read_text().strip(), body)
     body = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: (ROOT / "src/svg" / f"{m[1]}.svg").read_text().strip(), body)
     body = re.sub(r"\{\{link:([\w-]+)\}\}", lambda m: link(m[1]), body)
-    vis = ('<div class="hvis map"><iframe src="https://maps.google.com/maps?q=Hyatt+Regency+La+Jolla+at+Aventine%2C+3777+La+Jolla+Village+Drive%2C+San+Diego%2C+CA+92122&amp;t=m&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Map: Hyatt Regency La Jolla at Aventine" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>')
+    vis = ('<div class="hvis map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3351.0415939258082!2d-117.22549229999998!3d32.870618900000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dc06d4121922ed%3A0xa9d27cf2a30e1fb6!2sHyatt%20Regency%20La%20Jolla%20at%20Aventine!5e0!3m2!1sen!2shr!4v1796648839261!5m2!1sen!2shr" title="Map: Hyatt Regency La Jolla at Aventine" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
     body = body.replace("{{hotel_visual}}", vis)
     if HOTEL_URL:
         body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Book your room at the group rate</a>')
