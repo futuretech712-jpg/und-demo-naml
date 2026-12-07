@@ -722,4 +722,11 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
 @media (max-width:700px){.naml .top .notice .wrap{flex-direction:row;align-items:center;justify-content:space-between;padding:0;text-align:left}.naml .top .notice p{flex:1;text-align:left}}
 @media (max-width:700px){.naml .top .notice{padding:8px max(5vw,16px)}}
 .naml .foot .wrap.fine.copy{border-top:0;margin-top:6px;padding-top:0;font-size:13px;opacity:.85}
+
+.naml .spons .spon{overflow:hidden}
+.naml .spons .spon img{transform:scale(1.6)}
+.naml .hvis.map{padding:0;background:#E8F4F5}
+.naml .hvis.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.naml .go .btn.dark{box-shadow:4px 4px 0 var(--coral)}
+.naml .go .btn.dark:hover{box-shadow:6px 6px 0 var(--coral)}
 .wp-block-post-content>.naml-page,.entry-content>.naml-page{margin-block-start:0}

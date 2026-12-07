@@ -74,8 +74,7 @@ def render(body, link, base):
     body = re.sub(r"\{\{part:([\w-]+)\}\}", lambda m: (ROOT / "src/parts" / f"{m[1]}.html").read_text().strip(), body)
     body = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: (ROOT / "src/svg" / f"{m[1]}.svg").read_text().strip(), body)
     body = re.sub(r"\{\{link:([\w-]+)\}\}", lambda m: link(m[1]), body)
-    vis = (f'<div class="hvis photo"><img src="{HOTEL_IMG}" alt="Hyatt Regency La Jolla at Aventine" loading="lazy"></div>' if HOTEL_IMG else
-           '<div class="hvis gridbg" aria-hidden="true"><span class="htag">Sector 01 / Days 1-2</span><div class="hring"><i></i></div><p class="hmono">HYATT REGENCY<br>LA JOLLA AT AVENTINE<br>32.87 N / 117.23 W</p></div>')
+    vis = ('<div class="hvis map"><iframe src="https://maps.google.com/maps?q=Hyatt+Regency+La+Jolla+at+Aventine%2C+3777+La+Jolla+Village+Drive%2C+San+Diego%2C+CA+92122&amp;z=15&amp;output=embed" title="Map: Hyatt Regency La Jolla at Aventine" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>')
     body = body.replace("{{hotel_visual}}", vis)
     if HOTEL_URL:
         body = body.replace("{{hotel_text}}", "Book through the link below to get the NAML 2027 group rate.").replace("{{hotel_btn}}", f'<a class="btn pri" href="{HOTEL_URL}" target="_blank" rel="noopener">Book your room at the group rate</a>')
