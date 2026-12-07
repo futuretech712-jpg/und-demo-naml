@@ -166,6 +166,42 @@ def wp_footer():
     f = FOOTER.replace('href="index.html#faq"', 'href="/#faq"').replace('src="assets/', 'src="' + SITE_URL + 'assets/')
     return re.sub(r'href="([\w-]+)\.html"', lambda m: f'href="{wp_link(m[1])}"', f)
 
+WP_UP = "https://naml2027.org/wp-content/uploads/2026/12/"
+WP_MEDIA = {  # images copied into the naml2027.org Media Library (7. 12. 2026)
+    SITE_URL + "assets/img/naml27-logo-color.webp": WP_UP + "naml27-logo-color.webp",
+    SITE_URL + "assets/img/naml27-logo-white.webp": WP_UP + "naml27-logo-white.webp",
+    SITE_URL + "assets/img/underline-logo.png": WP_UP + "underline-logo.png",
+    SITE_URL + "assets/img/rafael-grabovica.jpg": WP_UP + "rafael-grabovica.jpg",
+    SITE_URL + "assets/img/niwc-access-map.webp": WP_UP + "niwc-access-map.webp",
+    "https://naml2026.org/wp-content/uploads/elementor/thumbs/afcea_logosquare-rf6e5ypwds1givn7r6bfo9qdbnn12xabfway7m3zrk.png": WP_UP + "afcea-san-diego-logo.png",
+    "https://naml2026.org/wp-content/uploads/elementor/thumbs/NIWC-Pacific-Logo-Black-Text-for-Light-Bkgnd-square-rf6e6m7v4mxml4p2xyh3wlsw6af7fcvlv4m37j55g0.png": WP_UP + "niwc-pacific-logo.png",
+    "https://naml2026.org/wp-content/uploads/2026/05/ignitedigital-logo-full-color-rgb-4.png": WP_UP + "ignitedigital-logo-full-color-rgb-4.png",
+    "https://naml2026.org/wp-content/uploads/2026/05/cavu-jpeg.jpg": WP_UP + "cavu-jpeg.jpg",
+    "https://naml2026.org/wp-content/uploads/2026/05/XSITE-logo-blue-1-1.png": WP_UP + "XSITE-logo-blue-1-1.png",
+    "https://naml2026.org/wp-content/uploads/2026/05/Noblis_CMYK-1.png": WP_UP + "Noblis_CMYK-1.png",
+    "https://naml2026.org/wp-content/uploads/2026/05/DEL_PRI_RGB.png": WP_UP + "DEL_PRI_RGB.png",
+    "https://naml2026.org/wp-content/uploads/2026/05/BAH_Wordmark_Stacked_Black-1.png": WP_UP + "BAH_Wordmark_Stacked_Black-1.png",
+    "https://naml2026.org/wp-content/uploads/2025/12/Olivera-Peroli-Zodan-e1764588582163-400x400.png": WP_UP + "olivera-peroli-zodan.png",
+    "https://naml2026.org/wp-content/uploads/2025/11/racurato@deloitte.com-f432c3e8-e1763988758152-400x400.jpg": WP_UP + "rachelle-curato.jpg",
+    "https://naml2026.org/wp-content/uploads/2025/11/Pedro3-e1764593141520-400x400.png": WP_UP + "pedro-forero.png",
+    "https://naml2026.org/wp-content/uploads/2025/11/EHausmann_headshot2-e1763987136752-400x400.jpg": WP_UP + "erin-hausmann.jpg",
+}
+
+def wp_assets(html):
+    """WordPress output: images from the site's Media Library, calendar file inline, no external fallbacks."""
+    for a, b in WP_MEDIA.items():
+        html = html.replace(a, b)
+    html = re.sub(r'onerror="if\(!this\.dataset\.f\)\{[^"]*\}"', 'onerror="this.remove()"', html)
+    ics = ROOT / "assets/cal/naml2027-workshop.ics"
+    if ics.exists():
+        from urllib.parse import quote
+        html = html.replace('href="' + SITE_URL + 'assets/cal/naml2027-workshop.ics"', 'href="data:text/calendar;charset=utf-8,' + quote(ics.read_text()) + '"')
+    html = re.sub(r"<!--(?! /?wp:).*?-->\n?", "", html, flags=re.S)
+    left = re.findall(r'(?:src|href)="(https://(?:futuretech712-jpg\.github\.io|naml2026\.org)[^"]*)"', html)
+    if left:
+        print("WARNING external assets left:", left)
+    return html
+
 VOID = {"area","base","br","col","embed","hr","img","input","link","meta","source","track","wbr"}
 
 def split_top(html):
@@ -264,7 +300,7 @@ def main():
 {js_wp}
 </script>
 '''
-        (ROOT / "wordpress" / f"{page}.html").write_text(wp)
+        (ROOT / "wordpress" / f"{page}.html").write_text(wp_assets(wp))
         print("built", page)
 
     # WordPress header block (paste into the theme's Header template part)
@@ -284,8 +320,8 @@ def main():
     sp = ROOT / "wordpress" / "blocks"
     (sp / "pages").mkdir(parents=True, exist_ok=True)
     (sp / "site.css").write_text(WP_FIX + "\n" + css_wp.strip() + "\n.wp-block-post-content>.naml-page,.entry-content>.naml-page{margin-block-start:0}\n")
-    (sp / "header.html").write_text("<!-- wp:html -->\n" + FONTS + '\n<div class="naml naml-page">\n' + header("", wp_link, SITE_URL) + '\n<main id="main">\n' + render("{{part:boot}}", wp_link, SITE_URL) + '\n<!-- /wp:html -->\n')
-    (sp / "footer.html").write_text("<!-- wp:html -->\n</main>\n" + wp_footer() + "\n</div>\n<script>\n" + js_wp.strip() + "\n</script>\n<!-- /wp:html -->\n")
+    (sp / "header.html").write_text(wp_assets("<!-- wp:html -->\n" + FONTS + '\n<div class="naml naml-page">\n' + header("", wp_link, SITE_URL) + '\n<main id="main">\n' + render("{{part:boot}}", wp_link, SITE_URL) + '\n<!-- /wp:html -->\n'))
+    (sp / "footer.html").write_text(wp_assets("<!-- wp:html -->\n</main>\n" + wp_footer() + "\n</div>\n<script>\n" + js_wp.strip() + "\n</script>\n<!-- /wp:html -->\n"))
     for src in sorted((ROOT / "src/pages").glob("*.html")):
         raw = src.read_text()
         body = render(re.sub(r"^<!--.*?-->\n", "", raw, count=1).replace("{{part:boot}}", ""), wp_link, SITE_URL)
@@ -294,7 +330,7 @@ def main():
         for p in parts:
             out += "<!-- wp:html -->\n" + p.strip() + "\n<!-- /wp:html -->\n\n"
         out += f"<!-- wp:block {{\"ref\":{WP_FOOTER_REF}}} /-->\n"
-        (sp / "pages" / (src.stem + ".html")).write_text(out)
+        (sp / "pages" / (src.stem + ".html")).write_text(wp_assets(out))
     print("built wordpress/blocks")
 
     ftr = f'''<!-- NAML 2027, FOOTER block for the WordPress theme Footer template part. Paste after _header.html CSS is on the page (or keep the <style> below). -->
