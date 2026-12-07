@@ -15,6 +15,17 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
 - Favicon i ikona stranice: stisnuti NAML logo u boji (`favicon.ico`, `favicon.png`, `apple-touch-icon.png`, za WordPress `site-icon-512.png`). Ne radar.
 - Blokovi rade na svakom plaćenom planu (i Premium) kad su na stranici uključene hosting značajke (WordPress.com docs, studeni 2026). Nije potrebna posebna Premium verzija.
 
+## WordPress konektor (od 7. 12. 2026, proba na Organizers)
+- Claude ima WordPress.com konektor za naml2027.org i sam objavljuje izmjene. GitHub demo se i dalje ažurira paralelno (izvor istine je repo).
+- Nova struktura (`python3 build.py` generira `wordpress/blocks/`):
+  - CSS je jednom u Additional CSS (global styles, id 4); manje izmjene CSS-a idu `wpcom-global-styles-update` s `css_edits` (search/replace), ne cijeli CSS.
+  - Header (izbornik, obavijest, boot loader) je synced pattern id 278 (`WP_HEADER_REF`), footer + JS je pattern id 279 (`WP_FOOTER_REF`). Izmjena izbornika ili footera = `wpcom-synced-patterns-update` jednom.
+  - Stranica = `<!-- wp:block {"ref":278} /-->`, pa po jedan Custom HTML blok za svaku sekciju (`wordpress/blocks/pages/<stranica>.html`), pa `{"ref":279}`. Sitne izmjene: `wpcom-page-sections-list` + `wpcom-page-sections-replace` samo za taj blok.
+  - Aktivna stavka izbornika se postavlja JS-om prema URL-u (header je zajednički).
+- ID-ovi stranica: Home 10, Registration 46, Agenda 50, Venue 56, Organizers 59, Sponsors 62, Previous Workshops 67 (ne brisati, trebat će), Attendance Info 151.
+- Prebačeno na novu strukturu: Organizers. Ostale stranice su još stari jedan veliki blok (`wordpress/<stranica>.html`).
+- Site je u "Coming Soon" modu, pa ga alati ne vide kao posjetitelj; vizualnu provjeru radi korisnik (ulogiran).
+
 ## Kako se radi izmjena
 1. Uređuj samo `src/pages/*.html`, `src/svg/*.svg`, `assets/css/naml.css`, `assets/js/naml.js` ili `build.py` (izbornik i footer su u `build.py`).
 2. Pokreni `python3 build.py`, koji generira stranice u rootu i `wordpress/*.html`. Generirane datoteke ne uređuj ručno.

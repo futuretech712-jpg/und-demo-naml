@@ -29,3 +29,14 @@
   }
 }
 (function(){var b=document.querySelector('.naml .boot');if(b){setTimeout(function(){b.style.display='none'},1900)}})();
+
+/* Mark the current page in the menu when the header comes from a shared WordPress pattern. */
+(function(){
+  var here = location.pathname.replace(/\/+$/, '') || '/';
+  var links = document.querySelectorAll('.naml .top .menu > a, .naml .top .mnav nav > a, .naml .top .mreg');
+  if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
+  for (var i = 0; i < links.length; i++) {
+    var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
+    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+  }
+})();

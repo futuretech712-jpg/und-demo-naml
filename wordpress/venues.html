@@ -950,4 +950,14 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
 }
 (function(){var b=document.querySelector('.naml .boot');if(b){setTimeout(function(){b.style.display='none'},1900)}})();
 
+(function(){
+  var here = location.pathname.replace(/\/+$/, '') || '/';
+  var links = document.querySelectorAll('.naml .top .menu > a, .naml .top .mnav nav > a, .naml .top .mreg');
+  if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
+  for (var i = 0; i < links.length; i++) {
+    var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
+    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+  }
+})();
+
 </script>

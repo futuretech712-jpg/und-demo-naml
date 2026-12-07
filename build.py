@@ -33,6 +33,9 @@ def register_embed():
             '<p>The registration form will appear here. Check back soon, or email '
             '<a href="mailto:naml2027@underline.io?subject=NAML%202027%20registration">naml2027@underline.io</a> to be notified.</p></div>')
 
+WP_HEADER_REF = 278  # synced pattern "NAML header" on naml2027.org
+WP_FOOTER_REF = 279  # synced pattern "NAML footer"
+
 PAST = [  # Previous workshops: straight to the Underline library (no page of their own)
     ("2026", "https://underline.io/events/508/library/907"),
     ("2025", "https://underline.io/events/477/library/863"),
@@ -163,6 +166,38 @@ def wp_footer():
     f = FOOTER.replace('href="index.html#faq"', 'href="/#faq"').replace('src="assets/', 'src="' + SITE_URL + 'assets/')
     return re.sub(r'href="([\w-]+)\.html"', lambda m: f'href="{wp_link(m[1])}"', f)
 
+VOID = {"area","base","br","col","embed","hr","img","input","link","meta","source","track","wbr"}
+
+def split_top(html):
+    """Split HTML into top-level elements; tiny ones (stripes, spacers) join the next element."""
+    parts, depth, start, i = [], 0, None, 0
+    for m in re.finditer(r"<!--.*?-->|<(/?)([a-zA-Z][\w-]*)[^>]*?(/?)>", html, re.S):
+        if m.group(0).startswith("<!--"):
+            continue
+        close, tag, selfc = m.group(1), m.group(2).lower(), m.group(3)
+        if tag in ("script", "style") and not close:
+            pass
+        if not close:
+            if depth == 0:
+                start = m.start()
+            if tag not in VOID and not selfc and tag != "svg" or tag == "svg" and not selfc:
+                depth += 1
+            elif depth == 0:
+                parts.append(html[start:m.end()]); start = None
+        else:
+            depth -= 1
+            if depth == 0:
+                parts.append(html[start:m.end()]); start = None
+    merged, carry = [], ""
+    for p in parts:
+        if len(p) < 400:
+            carry += p + "\n"
+        else:
+            merged.append(carry + p); carry = ""
+    if carry:
+        merged.append(carry) if not merged else merged.__setitem__(-1, merged[-1] + "\n" + carry)
+    return merged
+
 def main():
     css = (ROOT / "assets/css/naml.css").read_text()
     js = (ROOT / "assets/js/naml.js").read_text()
@@ -244,6 +279,24 @@ def main():
 </div>
 '''
     (ROOT / "wordpress" / "_header.html").write_text(hdr)
+    # Split build for the WordPress connector: one site CSS, a shared header and footer
+    # (synced patterns) and each page as small Custom HTML blocks, one per top-level section.
+    sp = ROOT / "wordpress" / "blocks"
+    (sp / "pages").mkdir(parents=True, exist_ok=True)
+    (sp / "site.css").write_text(WP_FIX + "\n" + css_wp.strip() + "\n.wp-block-post-content>.naml-page,.entry-content>.naml-page{margin-block-start:0}\n")
+    (sp / "header.html").write_text("<!-- wp:html -->\n" + FONTS + '\n<div class="naml naml-page">\n' + header("", wp_link, SITE_URL) + '\n<main id="main">\n' + render("{{part:boot}}", wp_link, SITE_URL) + '\n<!-- /wp:html -->\n')
+    (sp / "footer.html").write_text("<!-- wp:html -->\n</main>\n" + wp_footer() + "\n</div>\n<script>\n" + js_wp.strip() + "\n</script>\n<!-- /wp:html -->\n")
+    for src in sorted((ROOT / "src/pages").glob("*.html")):
+        raw = src.read_text()
+        body = render(re.sub(r"^<!--.*?-->\n", "", raw, count=1).replace("{{part:boot}}", ""), wp_link, SITE_URL)
+        parts = split_top(body)
+        out = f"<!-- wp:block {{\"ref\":{WP_HEADER_REF}}} /-->\n\n"
+        for p in parts:
+            out += "<!-- wp:html -->\n" + p.strip() + "\n<!-- /wp:html -->\n\n"
+        out += f"<!-- wp:block {{\"ref\":{WP_FOOTER_REF}}} /-->\n"
+        (sp / "pages" / (src.stem + ".html")).write_text(out)
+    print("built wordpress/blocks")
+
     ftr = f'''<!-- NAML 2027, FOOTER block for the WordPress theme Footer template part. Paste after _header.html CSS is on the page (or keep the <style> below). -->
 {FONTS}
 <style>

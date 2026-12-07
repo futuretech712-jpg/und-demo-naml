@@ -1,0 +1,73 @@
+<!-- wp:html -->
+</main>
+<footer class="band foot" id="contact">
+    <div class="wrap fjoin">
+      <div><h3>Stay in the loop</h3><p>Updates on registration, the program and deadlines.</p></div>
+      <a class="btn pri" href="https://forms.osi.apps.mil/Pages/ResponsePage.aspx?id=AD4z43fIh0u2rUXpQt4XUKeZlzDe_aZAmYZM6NujqfJUMEwzM0FCNlY3UEw3RFg2MURSMzBQUVMyRS4u" target="_blank" rel="noopener">Join our mailing list</a>
+    </div>
+    <div class="wrap">
+      <div>
+        <img src="https://futuretech712-jpg.github.io/und-demo-naml/assets/img/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
+        <p style="margin:0">The 11th Annual Workshop on Naval Applications of Machine Learning<br>April 12-15, 2027, San Diego, California</p>
+      </div>
+      <div>
+        <h3>Workshop</h3>
+        <ul><li><a href="/registration/">Register</a></li><li><a href="/agenda/">Agenda</a></li><li><a href="/venue/">Venue</a></li><li><a href="/attendance-info/">Attendance Info</a></li><li><a href="/organizers/">Organizers</a></li><li><a href="/sponsors/">Sponsors</a></li><li><a href="/#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h3>Previous Workshops</h3>
+        <ul class="yrs"><li><a href="https://underline.io/events/508/library/907" target="_blank" rel="noopener">NAML 2026</a></li><li><a href="https://underline.io/events/477/library/863" target="_blank" rel="noopener">NAML 2025</a></li><li><a href="https://underline.io/events/450/library/864" target="_blank" rel="noopener">NAML 2024</a></li><li><a href="https://underline.io/events/402/library/895" target="_blank" rel="noopener">NAML 2023</a></li><li><a href="https://underline.io/events/274/library/892" target="_blank" rel="noopener">NAML 2022</a></li><li><a href="https://underline.io/events/81/library/887" target="_blank" rel="noopener">NAML 2021</a></li><li><a href="https://underline.io/publisher/afcea" target="_blank" rel="noopener">All AFCEA events</a></li></ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><small>Registration support</small><a href="mailto:naml2027@underline.io?subject=NAML%202027%20registration">naml2027@underline.io</a></li>
+          <li><small>Other questions</small><a href="mailto:naml@us.navy.mil?subject=NAML%202027%20question">naml@us.navy.mil</a></li>
+          <li><small>Sponsorship (AFCEA San Diego)</small><a href="mailto:michael.lindsey@hpe.com?subject=NAML%202027%20sponsorship">michael.lindsey@hpe.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap fine"><span>Contact the organizers at <a href="mailto:naml@us.navy.mil?subject=NAML%202027%20question">naml@us.navy.mil</a> with any additional questions.</span><span>NAML 2027. Organized by AFCEA San Diego and NIWC Pacific, with Underline Science.</span></div>
+    <div class="wrap fine copy"><span>&copy; 2026 All Rights Reserved. Designed and developed by <a href="https://underline.io/events" target="_blank" rel="noopener">Underline Science</a></span></div>
+  </footer>
+</div>
+<script>
+{
+  for (const d of document.querySelectorAll('.naml .mnav')) {
+    d.addEventListener('click', (e) => { if (e.target.closest('nav a')) d.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  }
+  const box = document.getElementById('naml-count');
+  if (box && box.dataset.end) {
+    const end = new Date(box.dataset.end).getTime();
+    let timer = 0;
+    const tick = () => {
+      const t = Math.max(0, end - Date.now());
+      if (t === 0) {
+        box.innerHTML = '<small>' + (box.dataset.done || '') + '</small>';
+        clearInterval(timer);
+        return;
+      }
+      const v = { d: Math.floor(t / 864e5), h: Math.floor(t / 36e5) % 24, m: Math.floor(t / 6e4) % 60, s: Math.floor(t / 1e3) % 60 };
+      for (const k in v) {
+        const el = box.querySelector(`[data-u="${k}"]`);
+        if (el) el.textContent = String(v[k]).padStart(2, '0');
+      }
+    };
+    timer = setInterval(tick, 1000);
+    tick();
+  }
+}
+(function(){var b=document.querySelector('.naml .boot');if(b){setTimeout(function(){b.style.display='none'},1900)}})();
+
+(function(){
+  var here = location.pathname.replace(/\/+$/, '') || '/';
+  var links = document.querySelectorAll('.naml .top .menu > a, .naml .top .mnav nav > a, .naml .top .mreg');
+  if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
+  for (var i = 0; i < links.length; i++) {
+    var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
+    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+  }
+})();
+</script>
+<!-- /wp:html -->
