@@ -16,7 +16,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel=
 
 # Registration form. Fill ONE of these when Paperform is ready, then run build.py:
 PAPERFORM_ID = "bh3vtglh"   # e.g. "naml2027" (from paperform.co/... embed code)
-MAILING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLDKzPUzPDg5MnmcUrGCwZtbNBguLH2-scRteKg6vugoTeaA/viewform"
+MAILING_URL = "https://forms.osi.apps.mil/Pages/ResponsePage.aspx?id=AD4z43fIh0u2rUXpQt4XUKeZlzDe_aZAmYZM6NujqfJUMEwzM0FCNlY3UEw3RFg2MURSMzBQUVMyRS4u"
 HOTEL_IMG = ""  # hotel photo URL (WordPress Media Library); empty shows the radar card
 HOTEL_URL = "https://www.hyatt.com/events/en-US/group-booking/JOLLA/35469831/G-NAM7"  # discounted room reservation link; empty shows "coming soon"
 PAPERFORM_URL = "https://naml2027registration.paperform.co/"  # e.g. "https://naml2027.paperform.co" (used for the button / fallback link)
