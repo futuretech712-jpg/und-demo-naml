@@ -114,7 +114,7 @@ def header(active, link=None, base=""):
 {items("m")}
         </nav>
       </details>
-    </div>{NOTICE if active == "index" else ""}
+    </div>{NOTICE}
   </header>'''
 
 FOOTER = '''<footer class="band foot" id="contact">

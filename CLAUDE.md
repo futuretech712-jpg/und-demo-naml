@@ -60,7 +60,7 @@ Home, Registration (mjesto za Paperform: PAPERFORM_ID ili PAPERFORM_URL u build.
 - Registration support: naml2027@underline.io
 - Ostala pitanja: naml@us.navy.mil.
 - Sponzorstvo: AFCEA POC Michael Lindsey, michael.lindsey@hpe.com (klijent potvrdio 3. 12.), na Organizers, Sponsors, FAQ i u footeru.
-- Info: https://sites.google.com/go.spawar.navy.mil/naml/naml-2027 (umjesto go.mil/naml). Rok za abstracte produžen do 13. 12. 2026 (Erin, 6. 12.): samo kao obavijest na naslovnici (`NOTICE` u build.py, sticky traka u headeru samo na naslovnici + redak u Key dates s linkom, CFP_URL). Kad rok prođe: NOTICE = "" i maknuti redak iz `src/parts/dates.html`. Inače nema sadržaja o abstractima ni CfP-u.
+- Info: https://sites.google.com/go.spawar.navy.mil/naml/naml-2027 (umjesto go.mil/naml). Rok za abstracte produžen do 13. 12. 2026 (Erin, 6. 12.): samo kao obavijest na naslovnici (`NOTICE` u build.py, sticky traka u headeru na svim stranicama + redak u Key dates s linkom, CFP_URL). Kad rok prođe: NOTICE = "" i maknuti redak iz `src/parts/dates.html`. Inače nema sadržaja o abstractima ni CfP-u.
 
 ## Otvoreno
 - Vidi i `AUDIT.md` (zona roka, NIWC zgrada i pristup, potvrda tablice pristupa, .ics i slike u WP Media Library).
