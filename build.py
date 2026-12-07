@@ -145,6 +145,7 @@ FOOTER = '''<footer class="band foot" id="contact">
       </div>
     </div>
     <div class="wrap fine"><span>Contact the organizers at <a href="mailto:naml@us.navy.mil?subject=NAML%202027%20question">naml@us.navy.mil</a> with any additional questions.</span><span>NAML 2027. Organized by AFCEA San Diego and NIWC Pacific, with Underline Science.</span></div>
+    <div class="wrap fine copy"><span>&copy; 2026 All Rights Reserved. Designed and developed by <a href="https://underline.io/events" target="_blank" rel="noopener">Underline Science</a></span></div>
   </footer>'''
 
 WP_FIX = """body:has(.naml-page){overflow-x:clip;margin:0}
