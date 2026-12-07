@@ -26,6 +26,7 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
 - Sve stranice (Home, Registration, Agenda, Venue, Attendance Info, Organizers, Sponsors) su na novoj strukturi (7. 12. 2026). `wordpress/<stranica>.html` (stari jedan blok) ostaje samo kao rezerva.
 - Slike su u Media Libraryju (`WP_MEDIA` u build.py), .ics je inline data: link.
 - SEO naslovi i opisi su u Yoastu (`_yoast_wpseo_title`, `_yoast_wpseo_metadesc` preko meta u pages-update; Jetpack SEO polja se ne spremaju).
+- Upute za kolegu (njegov vlastiti Claude): dokument https://claude.ai/artifact/3G12ZSxAbBMmHhPDn8YorR (doc 124a7350-0270-46e5-9c77-190db1010512). Kad se promijeni struktura, ID, kontakt ili pravilo, ažuriraj ga i dodaj redak u Dnevnik izmjena.
 - Site je u "Coming Soon" modu, pa ga alati ne vide kao posjetitelj; vizualnu provjeru radi korisnik (ulogiran).
 
 ## Kako se radi izmjena
