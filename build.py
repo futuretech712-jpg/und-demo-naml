@@ -84,6 +84,8 @@ def render(body, link, base):
     body = body.replace("{{hotel_url}}", HOTEL_URL).replace("{{cfp}}", CFP_URL)
     return body.replace("{{mailing}}", MAILING_URL).replace("{{base}}", base)
 
+SHOW_PAST_IN_MENU = False  # Previous Workshops u headeru skriven (7. 12. 2026), ostaje u footeru
+
 def header(active, link=None, base=""):
     """Site header. Desktop nav + a JS-free mobile menu (<details>), so it also works on WordPress plans that strip scripts."""
     link = link or site_link
@@ -93,7 +95,7 @@ def header(active, link=None, base=""):
             if p == "registration":
                 continue
             out.append(f'          <a href="{link(p)}"{" aria-current=\"page\"" if p == active else ""}>{label}</a>')
-            if p == "sponsors":
+            if p == "sponsors" and SHOW_PAST_IN_MENU:
                 if cls == "d":
                     out.append('          <div class="dd"><span class="ddt" tabindex="0" role="button" aria-haspopup="true">Previous Workshops</span><div class="ddl">'
                                + "".join(f'<a href="{u}" target="_blank" rel="noopener">NAML {y}</a>' for y, u in PAST)
