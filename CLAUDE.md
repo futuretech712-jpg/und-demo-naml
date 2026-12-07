@@ -23,7 +23,9 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
   - Stranica = `<!-- wp:block {"ref":278} /-->`, pa po jedan Custom HTML blok za svaku sekciju (`wordpress/blocks/pages/<stranica>.html`), pa `{"ref":279}`. Sitne izmjene: `wpcom-page-sections-list` + `wpcom-page-sections-replace` samo za taj blok.
   - Aktivna stavka izbornika se postavlja JS-om prema URL-u (header je zajednički).
 - ID-ovi stranica: Home 10, Registration 46, Agenda 50, Venue 56, Organizers 59, Sponsors 62, Previous Workshops 67 (ne brisati, trebat će), Attendance Info 151.
-- Prebačeno na novu strukturu: Organizers. Ostale stranice su još stari jedan veliki blok (`wordpress/<stranica>.html`).
+- Sve stranice (Home, Registration, Agenda, Venue, Attendance Info, Organizers, Sponsors) su na novoj strukturi (7. 12. 2026). `wordpress/<stranica>.html` (stari jedan blok) ostaje samo kao rezerva.
+- Slike su u Media Libraryju (`WP_MEDIA` u build.py), .ics je inline data: link.
+- SEO naslovi i opisi su u Yoastu (`_yoast_wpseo_title`, `_yoast_wpseo_metadesc` preko meta u pages-update; Jetpack SEO polja se ne spremaju).
 - Site je u "Coming Soon" modu, pa ga alati ne vide kao posjetitelj; vizualnu provjeru radi korisnik (ulogiran).
 
 ## Kako se radi izmjena
