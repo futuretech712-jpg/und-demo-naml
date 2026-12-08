@@ -7,7 +7,7 @@
     </div>
     <div class="wrap">
       <div>
-        <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
+        <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white-1210.png" alt="NAML, Naval Applications of Machine Learning" width="1210" height="656">
         <p style="margin:0">The 11th Annual Workshop on Naval Applications of Machine Learning<br>April 12-15, 2027, San Diego, California</p>
       </div>
       <div>
@@ -35,10 +35,10 @@
 {
   for (const d of document.querySelectorAll('.naml .mnav')) {
     d.addEventListener('click', (e) => { if (e.target.closest('nav a')) d.open = false; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (d.open) { d.open = false; d.querySelector('summary').focus(); } } });
   }
   const box = document.getElementById('naml-count');
-  if (box && box.dataset.end) {
+  if (box ? box.dataset.end : false) {
     const end = new Date(box.dataset.end).getTime();
     let timer = 0;
     const tick = () => {
@@ -66,7 +66,7 @@
   if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
   for (var i = 0; i < links.length; i++) {
     var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
-    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+    if (p.charAt(0) === '/') { if (p === here) links[i].setAttribute('aria-current', 'page'); }
   }
 })();
 </script>

@@ -3,12 +3,12 @@
   // Mobile menu is a <details> element (works without JS). Close it after a link is chosen or on Escape.
   for (const d of document.querySelectorAll('.naml .mnav')) {
     d.addEventListener('click', (e) => { if (e.target.closest('nav a')) d.open = false; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (d.open) { d.open = false; d.querySelector('summary').focus(); } } });
   }
 
   // Countdown to the date in data-end on #naml-count (workshop start). Cells are aria-hidden.
   const box = document.getElementById('naml-count');
-  if (box && box.dataset.end) {
+  if (box ? box.dataset.end : false) {
     const end = new Date(box.dataset.end).getTime();
     let timer = 0;
     const tick = () => {
@@ -37,6 +37,6 @@
   if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
   for (var i = 0; i < links.length; i++) {
     var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
-    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+    if (p.charAt(0) === '/') { if (p === here) links[i].setAttribute('aria-current', 'page'); }
   }
 })();

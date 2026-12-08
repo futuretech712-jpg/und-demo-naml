@@ -730,4 +730,5 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
 @media (max-width:900px){.naml .hvis.map{min-height:320px}}
 .naml .go .btn.dark{box-shadow:4px 4px 0 var(--coral)}
 .naml .go .btn.dark:hover{box-shadow:6px 6px 0 var(--coral)}
+.naml .mnav nav{z-index:60}
 .wp-block-post-content>.naml-page,.entry-content>.naml-page{margin-block-start:0}

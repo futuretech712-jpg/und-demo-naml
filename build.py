@@ -107,7 +107,7 @@ def header(active, link=None, base=""):
         return "\n".join(out)
     return f'''<header class="top">
     <div class="wrap">
-      <a class="brand" href="{link("index")}" aria-label="NAML 2027 home"><img src="{base}assets/img/naml27-logo-color.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425"></a>
+      <a class="brand" href="{link("index")}" aria-label="NAML 2027 home"><img src="{base}assets/img/naml27-logo-color.webp" alt="NAML, Naval Applications of Machine Learning" width="1210" height="656"></a>
       <nav class="menu" aria-label="Main">
 {items("d")}
       </nav>
@@ -128,7 +128,7 @@ FOOTER = '''<footer class="band foot" id="contact">
     </div>
     <div class="wrap">
       <div>
-        <img src="assets/img/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
+        <img src="assets/img/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="1210" height="656">
         <p style="margin:0">The 11th Annual Workshop on Naval Applications of Machine Learning<br>April 12-15, 2027, San Diego, California</p>
       </div>
       <div>
@@ -169,8 +169,8 @@ def wp_footer():
 
 WP_UP = "https://naml2027.org/wp-content/uploads/2026/12/"
 WP_MEDIA = {  # images copied into the naml2027.org Media Library (7. 12. 2026)
-    SITE_URL + "assets/img/naml27-logo-color.webp": WP_UP + "naml27-logo-color.webp",
-    SITE_URL + "assets/img/naml27-logo-white.webp": WP_UP + "naml27-logo-white.webp",
+    SITE_URL + "assets/img/naml27-logo-color.webp": WP_UP + "naml27-logo-color-1210.png",
+    SITE_URL + "assets/img/naml27-logo-white.webp": WP_UP + "naml27-logo-white-1210.png",
     SITE_URL + "assets/img/underline-logo.png": WP_UP + "underline-logo.png",
     SITE_URL + "assets/img/rafael-grabovica.jpg": WP_UP + "rafael-grabovica.jpg",
     SITE_URL + "assets/img/niwc-access-map.webp": WP_UP + "niwc-access-map.webp",

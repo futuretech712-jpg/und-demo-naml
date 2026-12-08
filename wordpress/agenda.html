@@ -733,12 +733,13 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
 @media (max-width:900px){.naml .hvis.map{min-height:320px}}
 .naml .go .btn.dark{box-shadow:4px 4px 0 var(--coral)}
 .naml .go .btn.dark:hover{box-shadow:6px 6px 0 var(--coral)}
+.naml .mnav nav{z-index:60}
 
 </style>
 <div class="naml naml-page">
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="NAML 2027 home"><img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-color.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425"></a>
+      <a class="brand" href="/" aria-label="NAML 2027 home"><img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-color-1210.png" alt="NAML, Naval Applications of Machine Learning" width="1210" height="656"></a>
       <nav class="menu" aria-label="Main">
           <a href="/">Home</a>
           <a href="/agenda/" aria-current="page">Agenda</a>
@@ -787,7 +788,7 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
         <circle cx="300" cy="300" r="5" fill="#FFC54B"/><circle cx="300" cy="300" r="10" fill="none" stroke="#FFC54B" stroke-opacity=".5"/>
       </svg>
     <div class="sweep"></div>
-    <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white.webp" alt="" width="807" height="425">
+    <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white-1210.png" alt="" width="1210" height="656">
   </div>
   <p class="boot-txt">San Diego 32°43′N 117°10′W</p>
 </div>
@@ -859,7 +860,7 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
     </div>
     <div class="wrap">
       <div>
-        <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white.webp" alt="NAML, Naval Applications of Machine Learning" width="807" height="425">
+        <img src="https://naml2027.org/wp-content/uploads/2026/12/naml27-logo-white-1210.png" alt="NAML, Naval Applications of Machine Learning" width="1210" height="656">
         <p style="margin:0">The 11th Annual Workshop on Naval Applications of Machine Learning<br>April 12-15, 2027, San Diego, California</p>
       </div>
       <div>
@@ -887,10 +888,10 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
 {
   for (const d of document.querySelectorAll('.naml .mnav')) {
     d.addEventListener('click', (e) => { if (e.target.closest('nav a')) d.open = false; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (d.open) { d.open = false; d.querySelector('summary').focus(); } } });
   }
   const box = document.getElementById('naml-count');
-  if (box && box.dataset.end) {
+  if (box ? box.dataset.end : false) {
     const end = new Date(box.dataset.end).getTime();
     let timer = 0;
     const tick = () => {
@@ -918,7 +919,7 @@ html:has(.naml .top .notice){scroll-padding-top:170px}
   if (!links.length || document.querySelector('.naml .top [aria-current="page"]')) return;
   for (var i = 0; i < links.length; i++) {
     var p = (links[i].getAttribute('href') || '').replace(/\/+$/, '') || '/';
-    if (p.charAt(0) === '/' && p === here) links[i].setAttribute('aria-current', 'page');
+    if (p.charAt(0) === '/') { if (p === here) links[i].setAttribute('aria-current', 'page'); }
   }
 })();
 
