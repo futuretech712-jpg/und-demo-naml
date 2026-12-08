@@ -22,7 +22,7 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
   - Header (izbornik, obavijest, boot loader) je synced pattern id 278 (`WP_HEADER_REF`), footer + JS je pattern id 279 (`WP_FOOTER_REF`). Izmjena izbornika ili footera = `wpcom-synced-patterns-update` jednom.
   - Stranica = `<!-- wp:block {"ref":278} /-->`, pa po jedan Custom HTML blok za svaku sekciju (`wordpress/blocks/pages/<stranica>.html`), pa `{"ref":279}`. Sitne izmjene: `wpcom-page-sections-list` + `wpcom-page-sections-replace` samo za taj blok.
   - Aktivna stavka izbornika se postavlja JS-om prema URL-u (header je zajednički).
-- ID-ovi stranica: Home 10, Registration 46, Agenda 50, Venue 56, Organizers 59, Sponsors 62, Previous Workshops 67 (ne brisati, trebat će), Attendance Info 151.
+- ID-ovi stranica: Home 10, Registration 46, Agenda 50, Venue 56, Organizers 59, Sponsors 62, Previous Workshops 67 (draft od 8. 12., ne brisati, trebat će), Attendance Info 151.
 - Sve stranice (Home, Registration, Agenda, Venue, Attendance Info, Organizers, Sponsors) su na novoj strukturi (7. 12. 2026). `wordpress/<stranica>.html` (stari jedan blok) ostaje samo kao rezerva.
 - Slike su u Media Libraryju (`WP_MEDIA` u build.py), .ics je inline data: link.
 - SEO naslovi i opisi su u Yoastu (`_yoast_wpseo_title`, `_yoast_wpseo_metadesc` preko meta u pages-update; Jetpack SEO polja se ne spremaju).
