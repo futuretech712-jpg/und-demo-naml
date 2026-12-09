@@ -27,7 +27,9 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
 - Slike su u Media Libraryju (`WP_MEDIA` u build.py), .ics je inline data: link.
 - SEO naslovi i opisi su u Yoastu (`_yoast_wpseo_title`, `_yoast_wpseo_metadesc` preko meta u pages-update; Jetpack SEO polja se ne spremaju).
 - Upute za kolegu (njegov vlastiti Claude): dokument https://claude.ai/artifact/3G12ZSxAbBMmHhPDn8YorR (doc 124a7350-0270-46e5-9c77-190db1010512). Kad se promijeni struktura, ID, kontakt ili pravilo, ažuriraj ga i dodaj redak u Dnevnik izmjena.
-- Site je u "Coming Soon" modu, pa ga alati ne vide kao posjetitelj; vizualnu provjeru radi korisnik (ulogiran).
+- Site je lansiran 8. 12. 2026 (javan). Google Search Console: property https://naml2027.org/ na rafael.grabovica@gmail.com, potvrđen HTML tagom (verification code u WP site settings) + TXT zapis u DNS-u; sitemap_index.xml predan 9. 12.
+- Email prosljeđivanja: volunteers@naml2027.org -> racurato@deloitte.com, sponsorship@naml2027.org -> michael.lindsey@hpe.com (čekaju potvrdu; tek tada zamijeniti adrese na stranici).
+- WordPress pretvara && u JS-u u &#038;&#038; i razbije skriptu: u JS-u ne koristiti &&. Logotipi na WP-u su PNG (naml27-logo-*-1210.png), WebP nije radio preko image CDN-a.
 
 ## Kako se radi izmjena
 1. Uređuj samo `src/pages/*.html`, `src/svg/*.svg`, `assets/css/naml.css`, `assets/js/naml.js` ili `build.py` (izbornik i footer su u `build.py`).
