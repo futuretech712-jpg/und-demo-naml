@@ -9,7 +9,7 @@ PAGES = ["index", "registration", "agenda", "venues", "attendance-info", "organi
 END = "2027-02-19T23:59:59-12:00"
 
 CSS = """<style>
-.naml .ebbar{background:#013A40;border-bottom:3px solid var(--coral);color:#fff;padding:9px max(5vw,16px)}
+.naml .ebbar{background:#013A40;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;padding:9px max(5vw,16px)}
 .naml .ebbar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .naml .ebbar p{margin:0;color:#E8F4F5;font-size:16px;line-height:1.3}
 .naml .ebbar p strong{color:var(--yellow);font-weight:600}
@@ -45,7 +45,6 @@ BAR = """<p class="pvnote">PREVIEW: Early Bird banner, sample prices. Not live.<
 <div class="ebbar" data-eb="%s"><div class="in">
 <p><strong>Early Bird rates end February 19.</strong> Register now and save.</p>
 <div class="t" aria-label="Time left"><span><b data-u="d">00</b>days</span><span><b data-u="h">00</b>hrs</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>sec</span></div>
-<a class="btn pri" href="registration.html">Register</a>
 </div></div>""" % END
 
 BLOCK = """<div class="ebB" data-eb="%s"><div class="l"><small>EARLY BIRD ENDS FEBRUARY 19</small><h2>Save on your registration</h2>
@@ -81,7 +80,8 @@ for name in PAGES:
     if '<meta name="robots"' not in html:
         html = html.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
     html = html.replace("</head>", CSS + "\n</head>", 1)
-    html = html.replace('<header class="top">', BAR + '\n  <header class="top">', 1)
+    html = html.replace('<header class="top">', BAR.split('\n',1)[0] + '\n  <header class="top">', 1)
+    html = html.replace('</header>', '</header>\n' + BAR.split('\n',1)[1], 1)
     if name == "registration":
         html = html.replace('<div class="regform">', BLOCK + '\n    <div class="regform">', 1)
     html = html.replace("</body>", JS + "\n</body>", 1)
