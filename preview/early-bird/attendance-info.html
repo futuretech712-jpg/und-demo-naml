@@ -47,9 +47,15 @@
 .naml .ebref small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--coral-ink,#C2352D);margin-bottom:2px}
 .naml .code{display:inline-flex;align-items:center;gap:8px;font:500 14px "IBM Plex Mono",monospace;color:#013A40;background:#fff;border:1px solid #013A40;border-radius:4px;padding:4px 4px 4px 10px}
 .naml .code button{font:600 13px Barlow,sans-serif;background:#013A40;color:#FFC54B;border:0;border-radius:3px;padding:5px 10px;cursor:pointer}
-.naml .ebbar .jan{display:none}
-.naml .ebbar.ref .dec{display:none}
-.naml .ebbar.ref .jan{display:inline}
+.naml .ebbar p{display:grid}
+.naml .ebbar p>span{grid-area:1/1;transition:opacity .5s,transform .5s}
+.naml .ebbar .jan{display:inline;opacity:0;transform:translateY(6px);pointer-events:none}
+.naml .ebbar.ref.alt .dec{opacity:0;transform:translateY(-6px);pointer-events:none}
+.naml .ebbar.ref.alt .jan{opacity:1;transform:none;pointer-events:auto}
+.naml .ebbar .dots{display:none;gap:5px}
+.naml .ebbar.ref .dots{display:flex}
+.naml .ebbar .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.naml .ebbar .dots i.on{background:var(--yellow)}
 .naml .ebbar .code{border-color:rgba(255,255,255,.4);background:transparent;color:#fff;font-size:13px}
 .naml .pvnote a{color:#fff;text-decoration:underline}
 .naml .pvnote{background:var(--coral);color:#fff;text-align:center;font:500 13px "IBM Plex Mono",monospace;padding:5px 10px;margin:0}
@@ -95,7 +101,8 @@
     </div>
   </header>
 <div class="ebbar" data-eb="2027-02-19T23:59:59-12:00"><div class="in">
-<p><span class="dec"><strong>Early Bird rates end February 19.</strong> Save $100 on Industry and Academic registration.</span><span class="jan"><strong>Refer a friend:</strong> you both save $50. <span class="code">NAML-FRIEND50<button type="button" data-copy="NAML-FRIEND50">Copy</button></span></span></p>
+<p><span class="dec"><strong>Early Bird rates end February 19.</strong> Register now and save.</span><span class="jan"><strong>Refer a friend</strong> and you both save $50. <span class="code">NAML-FRIEND50<button type="button" data-copy="NAML-FRIEND50">Copy</button></span></span></p>
+<span class="dots" aria-hidden="true"><i class="on"></i><i></i></span>
 <div class="t" aria-label="Time left"><span><b data-u="d">00</b>days</span><span><b data-u="h">00</b>hrs</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>sec</span></div>
 </div></div>
   <main id="main" tabindex="-1">
@@ -237,7 +244,8 @@
     }
   }
   tick();setInterval(tick,1000);
-  if(location.search.indexOf('jan')>-1){var bars=document.querySelectorAll('.ebbar');for(var k=0;k<bars.length;k++){bars[k].classList.add('ref')}}
+  if(location.search.indexOf('jan')>-1){var bars=document.querySelectorAll('.ebbar');for(var k=0;k<bars.length;k++){bars[k].classList.add('ref')}
+    setInterval(function(){for(var k=0;k<bars.length;k++){bars[k].classList.toggle('alt');var d=bars[k].querySelectorAll('.dots i');d[0].classList.toggle('on');d[1].classList.toggle('on')}},6000)}
   else{var r=document.querySelectorAll('.ebref small');for(var q=0;q<r.length;q++){r[q].textContent='FROM JANUARY (PREVIEW)'}}
   var links=document.querySelectorAll('a[href]');
   for(var a=0;a<links.length;a++){var h=links[a].getAttribute('href');if(location.search.indexOf('jan')>-1){if(/^[a-z-]+\.html(#.*)?$/.test(h)){links[a].setAttribute('href',h.replace('.html','.html?jan'))}}}
