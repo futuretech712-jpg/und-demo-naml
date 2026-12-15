@@ -1,0 +1,89 @@
+"""Early Bird preview: copies the built pages into preview/early-bird/ and adds
+a top countdown banner on every page plus a countdown and price block on
+Registration. Sample prices only. Run after build.py."""
+import pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "preview" / "early-bird"
+PAGES = ["index", "registration", "agenda", "venues", "attendance-info", "organizers", "sponsors"]
+END = "2027-02-19T23:59:59-12:00"
+
+CSS = """<style>
+.naml .ebbar{background:#013A40;border-bottom:3px solid var(--coral);color:#fff;padding:9px max(5vw,16px)}
+.naml .ebbar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.naml .ebbar p{margin:0;color:#E8F4F5;font-size:16px;line-height:1.3}
+.naml .ebbar p strong{color:var(--yellow);font-weight:600}
+.naml .ebbar .t{display:flex;gap:6px}
+.naml .ebbar .t span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 7px;min-width:44px;text-align:center;font:400 13px "IBM Plex Mono",monospace;color:#D8EEF0}
+.naml .ebbar .t b{font:400 22px/1 "Bebas Neue",sans-serif;color:var(--yellow);margin-right:3px;font-variant-numeric:tabular-nums}
+.naml .ebbar .btn{min-height:36px;padding:0 16px;font-size:15px;box-shadow:3px 3px 0 var(--coral)}
+.naml .ebbar.gone,.naml .ebB.gone{display:none}
+.naml .ebB{display:grid;grid-template-columns:1fr 1fr;margin-bottom:34px;border-radius:8px;overflow:hidden;box-shadow:6px 6px 0 var(--yellow)}
+.naml .ebB .l{background:#013A40;padding:28px 30px}
+.naml .ebB .l small{display:block;font:500 13px "IBM Plex Mono",monospace;letter-spacing:1.5px;color:var(--yellow);margin-bottom:6px}
+.naml .ebB .l h2{color:#fff;margin:0 0 16px;font-size:40px}
+.naml .ebB .l .btn{margin-top:22px}
+.naml .ebB .r{background:#fff;padding:24px 26px}
+.naml .ebt{width:100%;border-collapse:collapse;font-size:16px}
+.naml .ebt th{font:500 12px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:#02565E;text-align:left;padding:10px 12px;border-bottom:2px solid #16929E}
+.naml .ebt td{padding:10px 12px;border-bottom:1px solid #d5e8ea;color:#013A40}
+.naml .ebt td b{color:#013A40}
+.naml .ebs{font:400 11px "IBM Plex Mono",monospace;color:#5b7c80;margin:6px 0 0}
+.naml .pvnote{background:var(--coral);color:#fff;text-align:center;font:500 13px "IBM Plex Mono",monospace;padding:5px 10px;margin:0}
+@media (max-width:900px){
+.naml .ebbar .in{gap:8px 12px}
+.naml .ebbar p{font-size:14px;width:100%;text-align:center}
+.naml .ebbar .t span{min-width:0;padding:2px 5px;font-size:11px}
+.naml .ebbar .t b{font-size:18px}
+.naml .ebB{grid-template-columns:1fr}
+.naml .ebB .l{padding:22px 20px}.naml .ebB .l h2{font-size:32px}
+.naml .ebB .cells{flex-wrap:nowrap;gap:6px}.naml .ebB .cell{min-width:0;flex:1;padding:8px 4px}
+.naml .ebt{font-size:14px}.naml .ebt th,.naml .ebt td{padding:8px 6px}}
+</style>"""
+
+BAR = """<p class="pvnote">PREVIEW: Early Bird banner, sample prices. Not live.</p>
+<div class="ebbar" data-eb="%s"><div class="in">
+<p><strong>Early Bird rates end February 19.</strong> Register now and save.</p>
+<div class="t" aria-label="Time left"><span><b data-u="d">00</b>days</span><span><b data-u="h">00</b>hrs</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>sec</span></div>
+<a class="btn pri" href="registration.html">Register</a>
+</div></div>""" % END
+
+BLOCK = """<div class="ebB" data-eb="%s"><div class="l"><small>EARLY BIRD ENDS FEBRUARY 19</small><h2>Save on your registration</h2>
+<div class="cells"><div class="cell"><b data-u="d">00</b><i>days</i></div><div class="cell"><b data-u="h">00</b><i>hours</i></div><div class="cell"><b data-u="m">00</b><i>minutes</i></div><div class="cell"><b data-u="s">00</b><i>seconds</i></div></div>
+<a class="btn pri" href="#register">Register now</a></div>
+<div class="r"><table class="ebt"><tr><th>Category</th><th>Early Bird</th><th>From Feb 20</th></tr>
+<tr><td>Student</td><td><b>$150</b></td><td>$200</td></tr><tr><td>Academic</td><td><b>$350</b></td><td>$450</td></tr>
+<tr><td>Industry</td><td><b>$550</b></td><td>$700</td></tr><tr><td>Gov civilian / Military</td><td colspan="2">Free</td></tr></table>
+<p class="ebs">Sample prices</p></div></div>""" % END
+
+JS = """<script>
+(function(){
+  var boxes=document.querySelectorAll('[data-eb]');
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    for(var i=0;i<boxes.length;i++){
+      var b=boxes[i], left=new Date(b.getAttribute('data-eb')).getTime()-Date.now();
+      if(left<=0){b.classList.add('gone');continue}
+      var v={d:Math.floor(left/864e5),h:pad(Math.floor(left%864e5/36e5)),m:pad(Math.floor(left%36e5/6e4)),s:pad(Math.floor(left%6e4/1e3))};
+      var els=b.querySelectorAll('[data-u]');
+      for(var j=0;j<els.length;j++){els[j].textContent=v[els[j].getAttribute('data-u')]}
+    }
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>"""
+
+OUT.mkdir(parents=True, exist_ok=True)
+for name in PAGES:
+    html = (ROOT / f"{name}.html").read_text(encoding="utf-8")
+    html = re.sub(r'(href|src)="assets/', r'\1="../../assets/', html)
+    html = html.replace('content="index, follow"', 'content="noindex, nofollow"')
+    if '<meta name="robots"' not in html:
+        html = html.replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>', 1)
+    html = html.replace("</head>", CSS + "\n</head>", 1)
+    html = html.replace('<header class="top">', BAR + '\n  <header class="top">', 1)
+    if name == "registration":
+        html = html.replace('<div class="regform">', BLOCK + '\n    <div class="regform">', 1)
+    html = html.replace("</body>", JS + "\n</body>", 1)
+    (OUT / f"{name}.html").write_text(html, encoding="utf-8")
+print("preview written to", OUT)
