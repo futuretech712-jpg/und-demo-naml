@@ -29,6 +29,17 @@ CSS = """<style>
 .naml .ebt td{padding:10px 12px;border-bottom:1px solid #d5e8ea;color:#013A40}
 .naml .ebt td b{color:#013A40}
 .naml .ebs{font:400 11px "IBM Plex Mono",monospace;color:#5b7c80;margin:6px 0 0}
+.naml .ebref{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;background:#FFF4DC;border:2px dashed var(--orange);border-radius:6px}
+.naml .ebref p{margin:0;color:#013A40;font-size:15px;flex:1;min-width:200px}
+.naml .ebref p strong{color:#013A40}
+.naml .ebref small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--coral-ink,#C2352D);margin-bottom:2px}
+.naml .code{display:inline-flex;align-items:center;gap:8px;font:500 14px "IBM Plex Mono",monospace;color:#013A40;background:#fff;border:1px solid #013A40;border-radius:4px;padding:4px 4px 4px 10px}
+.naml .code button{font:600 13px Barlow,sans-serif;background:#013A40;color:#FFC54B;border:0;border-radius:3px;padding:5px 10px;cursor:pointer}
+.naml .ebbar .jan{display:none}
+.naml .ebbar.ref .dec{display:none}
+.naml .ebbar.ref .jan{display:inline}
+.naml .ebbar .code{border-color:rgba(255,255,255,.4);background:transparent;color:#fff;font-size:13px}
+.naml .pvnote a{color:#fff;text-decoration:underline}
 .naml .pvnote{background:var(--coral);color:#fff;text-align:center;font:500 13px "IBM Plex Mono",monospace;padding:5px 10px;margin:0}
 @media (max-width:900px){
 .naml .ebbar .in{gap:8px 12px}
@@ -41,9 +52,9 @@ CSS = """<style>
 .naml .ebt{font-size:14px}.naml .ebt th,.naml .ebt td{padding:8px 6px}}
 </style>"""
 
-BAR = """<p class="pvnote">PREVIEW: Early Bird banner, sample prices. Not live.</p>
+BAR = """<p class="pvnote">PREVIEW, not live. Sample prices and code. <a href="?" data-mode="dec">December version</a> / <a href="?jan" data-mode="jan">January version (referral)</a></p>
 <div class="ebbar" data-eb="%s"><div class="in">
-<p><strong>Early Bird rates end February 19.</strong> Register now and save.</p>
+<p><span class="dec"><strong>Early Bird rates end February 19.</strong> Register now and save.</span><span class="jan"><strong>Refer a friend:</strong> you both save $50. <span class="code">NAML-FRIEND50<button type="button" data-copy="NAML-FRIEND50">Copy</button></span></span></p>
 <div class="t" aria-label="Time left"><span><b data-u="d">00</b>days</span><span><b data-u="h">00</b>hrs</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>sec</span></div>
 </div></div>""" % END
 
@@ -53,9 +64,10 @@ BLOCK = """<div class="ebB" data-eb="%s"><div class="l"><small>EARLY BIRD ENDS F
 <div class="r"><table class="ebt"><tr><th>Category</th><th>Early Bird</th><th>From Feb 20</th></tr>
 <tr><td>Student</td><td><b>$150</b></td><td>$200</td></tr><tr><td>Academic</td><td><b>$350</b></td><td>$450</td></tr>
 <tr><td>Industry</td><td><b>$550</b></td><td>$700</td></tr><tr><td>Gov civilian / Military</td><td colspan="2">Free</td></tr></table>
-<p class="ebs">Sample prices</p></div></div>""" % END
+<p class="ebs">Sample prices</p>
+<div class="ebref"><p><small>FROM JANUARY</small><strong>Refer a friend.</strong> Share this code with a colleague. You both get $50 off your registration.</p><span class="code">NAML-FRIEND50<button type="button" data-copy="NAML-FRIEND50">Copy code</button></span></div></div></div>""" % END
 
-JS = """<script>
+JS = r"""<script>
 (function(){
   var boxes=document.querySelectorAll('[data-eb]');
   function pad(n){return (n<10?'0':'')+n}
@@ -69,6 +81,14 @@ JS = """<script>
     }
   }
   tick();setInterval(tick,1000);
+  if(location.search.indexOf('jan')>-1){var bars=document.querySelectorAll('.ebbar');for(var k=0;k<bars.length;k++){bars[k].classList.add('ref')}}
+  else{var r=document.querySelectorAll('.ebref small');for(var q=0;q<r.length;q++){r[q].textContent='FROM JANUARY (PREVIEW)'}}
+  var links=document.querySelectorAll('a[href]');
+  for(var a=0;a<links.length;a++){var h=links[a].getAttribute('href');if(location.search.indexOf('jan')>-1){if(/^[a-z-]+\.html(#.*)?$/.test(h)){links[a].setAttribute('href',h.replace('.html','.html?jan'))}}}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b){return}
+    var t=b.getAttribute('data-copy'),old=b.textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t)}
+    b.textContent='Copied';setTimeout(function(){b.textContent=old},1500)});
 })();
 </script>"""
 
