@@ -69,5 +69,23 @@
     if (p.charAt(0) === '/') { if (p === here) links[i].setAttribute('aria-current', 'page'); }
   }
 })();
+
+(function () {
+  var boxes = document.querySelectorAll('[data-eb]');
+  if (!boxes.length) { return; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      var left = new Date(b.getAttribute('data-eb')).getTime() - Date.now();
+      if (left <= 0) { b.classList.add('gone'); continue; }
+      var v = { d: Math.floor(left / 864e5), h: pad(Math.floor(left % 864e5 / 36e5)), m: pad(Math.floor(left % 36e5 / 6e4)), s: pad(Math.floor(left % 6e4 / 1e3)) };
+      var els = b.querySelectorAll('[data-u]');
+      for (var j = 0; j < els.length; j++) { els[j].textContent = v[els[j].getAttribute('data-u')]; }
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
 </script>
 <!-- /wp:html -->

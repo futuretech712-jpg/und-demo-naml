@@ -49,6 +49,13 @@ PAST_ALL = "https://underline.io/publisher/afcea"
 CFP_URL = "https://sites.google.com/go.spawar.navy.mil/naml/naml-2027"
 # Announcement bar inside the sticky header, home page only. Set to "" to remove.
 NOTICE = ""  # abstract deadline (13. 12. 2026) passed; removed 14. 12.
+# Early Bird banner under the header on every page (live 15. 12. 2026). JS hides it after EARLY_BIRD_END. Set to "" to remove.
+EARLY_BIRD_END = "2027-02-19T23:59:59-12:00"
+EARLY_BIRD = f'''
+  <div class="ebbar" data-eb="{EARLY_BIRD_END}"><div class="in">
+    <p class="tx"><span class="tag">Early Bird</span><span><strong>Rates end February 19</strong> or after the first 200 registrants. Register now and save.</span></p>
+    <div class="clock"><small>Early Bird<br>ends in</small><div class="t" aria-label="Time left until Early Bird rates end"><b data-u="d">00</b><i>d</i><b data-u="h">00</b><i>h</i><b data-u="m">00</b><i>m</i><b data-u="s">00</b><i>s</i></div></div>
+  </div></div>'''
 
 MENU = [  # (page, label)
     ("index", "Home"),
@@ -115,7 +122,7 @@ def header(active, link=None, base=""):
         </nav>
       </details>
     </div>{NOTICE}
-  </header>'''
+  </header>{EARLY_BIRD}'''
 
 FOOTER = '''<footer class="band foot" id="contact">
     <div class="wrap fjoin">
