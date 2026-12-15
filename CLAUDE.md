@@ -30,6 +30,7 @@ Ono što ide u WordPress su datoteke u `wordpress/` (index, registration, agenda
 - Site je lansiran 8. 12. 2026 (javan). Google Search Console: property https://naml2027.org/ potvrđen na rafael.grabovica@gmail.com, rgrabovica@underline.io je Owner (delegiran, korisnik rekao da tako ostane), HTML tagom (verification code u WP site settings) + TXT zapis u DNS-u; sitemap_index.xml predan 9. 12.
 - Email prosljeđivanja: volunteers@naml2027.org -> racurato@deloitte.com, sponsorship@naml2027.org -> michael.lindsey@hpe.com (čekaju potvrdu; tek tada zamijeniti adrese na stranici).
 - 10. 12.: "Hello World!" post u smeću, kategorija Uncategorised + author i date arhive noindex (Yoast remote abilities), footer teme TT4 ispražnjen (template part twentytwentyfour//footer), site icon = media 357 (NAML logo).
+- 15. 12.: Early Bird banner ispod headera na svim stranicama (`EARLY_BIRD` u build.py, u header patternu 278, JS u 279, CSS u Additional CSS). Odbrojava do 19. 2. 2027 AoE ("or after the first 200 registrants") i sam se sakrije. Siječanjska verzija s "Refer a friend" ($50) je samo prijedlog u `preview/early-bird/?jan` (tools/preview_eb.py, kod izmišljen), nije live.
 - WordPress pretvara && u JS-u u &#038;&#038; i razbije skriptu: u JS-u ne koristiti &&. Logotipi na WP-u su PNG (naml27-logo-*-1210.png), WebP nije radio preko image CDN-a.
 
 ## Kako se radi izmjena
